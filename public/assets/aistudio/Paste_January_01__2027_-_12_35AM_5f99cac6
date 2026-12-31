@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html dir='ltr' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='UTF-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<meta content='ccc102745a95d53d2f91261afb6095d3' name='cpmbid-site-verification'/>
+<title>FOX MOVIE</title>
+<style id='page-skin-1' type='text/css'>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+.container{width:min(1180px,92%);margin:auto}
+/* HEADER */
+.site-header{height:72px;background:#090909;display:flex;align-items:center;position:relative;z-index:20;border-bottom:1px solid #222}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:28px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#e50914}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{font-weight:700;font-size:15px}
+.menu a:hover{color:#e50914}
+/* FULL-WIDTH HERO */
+.hero{
+width:100%;
+height:680px;
+min-height:680px;
+margin:0;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9Ijc2MCIgdmlld0JveD0iMCAwIDE5MjAgNzYwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTgyYjM4Ii8+CiAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzA2MTAxYiIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjQxMzEzIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJsdWUiIGN4PSIzNCUiIGN5PSIzNSUiIHI9IjUyJSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyYzliZDEiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDEwMWQiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJyZWQiIGN4PSI4NCUiIGN5PSI0NSUiIHI9IjQ4JSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZTFkMjUiIHN0b3Atb3BhY2l0eT0iLjQ1Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxODA2MDciIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJwb3N0ZXIxIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE4MzY0YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA5MGYxOCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJwb3N0ZXIyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzVhMTgyMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEzMDgwYiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0iZ2xvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTAiLz48L2ZpbHRlcj4KICA8ZmlsdGVyIGlkPSJzaGFkb3ciPjxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxNiIgc3RkRGV2aWF0aW9uPSIxNiIgZmxvb2Qtb3BhY2l0eT0iLjY1Ii8+PC9maWx0ZXI+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iNzYwIiBmaWxsPSJ1cmwoI2JnKSIvPgo8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSI3NjAiIGZpbGw9InVybCgjYmx1ZSkiLz4KPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iNzYwIiBmaWxsPSJ1cmwoI3JlZCkiLz4KCjwhLS0gcmlnaHQtc2lkZSBjaW5lbWF0aWMgcG9zdGVyIHdhbGwgLS0+CjxnIG9wYWNpdHk9Ii44MiIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMzAgNjApIHJvdGF0ZSgtNCkiPgogICAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNjAiIHJ4PSIxMiIgZmlsbD0idXJsKCNwb3N0ZXIxKSIvPgogICAgPGNpcmNsZSBjeD0iMTI1IiBjeT0iMTM1IiByPSI1OCIgZmlsbD0iIzI0M2Q1MSIvPgogICAgPHBhdGggZD0iTTM1IDMyNSBRMTI1IDE4NSAyMTUgMzI1IiBmaWxsPSIjMTAxODIwIi8+CiAgICA8dGV4dCB4PSIxMjUiIHk9IjMzOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RjZTdlZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIj5DSU5FTUE8L3RleHQ+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyODUgMjUpIHJvdGF0ZSg1KSI+CiAgICA8cmVjdCB3aWR0aD0iMjUwIiBoZWlnaHQ9IjM2MCIgcng9IjEyIiBmaWxsPSJ1cmwoI3Bvc3RlcjIpIi8+CiAgICA8Y2lyY2xlIGN4PSIxMjUiIGN5PSIxMzUiIHI9IjYwIiBmaWxsPSIjNmIyODMwIi8+CiAgICA8cGF0aCBkPSJNMzAgMzMwIFExMjUgMTY1IDIyMCAzMzAiIGZpbGw9IiMxNzBhMGQiLz4KICAgIDx0ZXh0IHg9IjEyNSIgeT0iMzM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjRkNmQ2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiPk1PVklFPC90ZXh0PgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTQ1IDcwKSByb3RhdGUoLTUpIj4KICAgIDxyZWN0IHdpZHRoPSIyNTAiIGhlaWdodD0iMzYwIiByeD0iMTIiIGZpbGw9IiMxNTI1MmQiLz4KICAgIDxjaXJjbGUgY3g9IjEyNSIgY3k9IjEzOCIgcj0iNjAiIGZpbGw9IiMzMTUwNWEiLz4KICAgIDxwYXRoIGQ9Ik0yNSAzMzAgUTEyNSAxNzAgMjI1IDMzMCIgZmlsbD0iIzA5MTExNCIvPgogICAgPHRleHQgeD0iMTI1IiB5PSIzMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkOGU5ZWQiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCI+U1RPUlk8L3RleHQ+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMTAgMzk1KSByb3RhdGUoNikiPgogICAgPHJlY3Qgd2lkdGg9IjI0NSIgaGVpZ2h0PSIzMDAiIHJ4PSIxMiIgZmlsbD0iIzExMWQyOSIvPgogICAgPGNpcmNsZSBjeD0iMTIyIiBjeT0iMTEyIiByPSI0OCIgZmlsbD0iIzM0NGI2MCIvPgogICAgPHBhdGggZD0iTTI4IDI3NSBRMTIyIDE2MCAyMTcgMjc1IiBmaWxsPSIjMDgwZTE1Ii8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNjUgNDA1KSByb3RhdGUoLTQpIj4KICAgIDxyZWN0IHdpZHRoPSIyNDUiIGhlaWdodD0iMzAwIiByeD0iMTIiIGZpbGw9IiMzYTE2MWEiLz4KICAgIDxjaXJjbGUgY3g9IjEyMiIgY3k9IjExMiIgcj0iNDgiIGZpbGw9IiM3YTM0MzgiLz4KICAgIDxwYXRoIGQ9Ik0yOCAyNzUgUTEyMiAxNjAgMjE3IDI3NSIgZmlsbD0iIzE4MDkwYiIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjIwIDQwMCkgcm90YXRlKDQpIj4KICAgIDxyZWN0IHdpZHRoPSIyNDUiIGhlaWdodD0iMzAwIiByeD0iMTIiIGZpbGw9IiMxODJkM2IiLz4KICAgIDxjaXJjbGUgY3g9IjEyMiIgY3k9IjExMiIgcj0iNDgiIGZpbGw9IiM0MjYyNzMiLz4KICAgIDxwYXRoIGQ9Ik0yOCAyNzUgUTEyMiAxNjAgMjE3IDI3NSIgZmlsbD0iIzBhMTIxNyIvPgogIDwvZz4KPC9nPgoKPCEtLSBsZWZ0IGNsYXBwZXJib2FyZCAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAgOTIpIHJvdGF0ZSgtNykiIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICA8cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjM5MCIgaGVpZ2h0PSIyNjAiIHJ4PSIxMiIgZmlsbD0iIzEwMTMxNyIgc3Ryb2tlPSIjNjY3MzdiIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8cmVjdCB4PSIwIiB5PSIzNSIgd2lkdGg9IjM5MCIgaGVpZ2h0PSI3NSIgcng9IjkiIGZpbGw9IiMxNTE5MWQiIHN0cm9rZT0iIzZkNzg4MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTAgMzUgTDcwIDExMCBNOTUgMzUgTDE2NSAxMTAgTTE5MCAzNSBMMjYwIDExMCBNMjg1IDM1IEwzNTUgMTEwIiBzdHJva2U9IiNlNWVkZjEiIHN0cm9rZS13aWR0aD0iMjQiLz4KICA8cGF0aCBkPSJNMCAzNSBMNzAgMTEwIE05NSAzNSBMMTY1IDExMCBNMTkwIDM1IEwyNjAgMTEwIE0yODUgMzUgTDM1NSAxMTAiIHN0cm9rZT0iIzIwMjcyZCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWRhc2hhcnJheT0iNDIgNDUiLz4KICA8dGV4dCB4PSIzMCIgeT0iMTYwIiBmaWxsPSIjY2JkMmQ2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiPlNDRU5FPC90ZXh0PgogIDx0ZXh0IHg9IjE1MCIgeT0iMTYwIiBmaWxsPSIjY2JkMmQ2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiPlRBS0U8L3RleHQ+CiAgPHRleHQgeD0iMjY1IiB5PSIxNjAiIGZpbGw9IiNjYmQyZDYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCI+Uk9MTDwvdGV4dD4KICA8bGluZSB4MT0iMjUiIHkxPSIxODAiIHgyPSIzNjUiIHkyPSIxODAiIHN0cm9rZT0iIzU5NjM2YSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGNpcmNsZSBjeD0iNTIiIGN5PSI3MiIgcj0iMTAiIGZpbGw9IiNkOGIyNmEiLz4KICA8Y2lyY2xlIGN4PSIzMzgiIGN5PSI3MiIgcj0iMTAiIGZpbGw9IiNkOGIyNmEiLz4KPC9nPgoKPCEtLSBwb3Bjb3JuIGJ1Y2tldCAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgNDcwKSByb3RhdGUoLTUpIiBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgPHBhdGggZD0iTTAgMCBMMjg1IDAgTDI1MCAyNTAgUTE0MiAyODUgMzUgMjUwIFoiIGZpbGw9IiNmMWVlZWUiLz4KICA8cGF0aCBkPSJNMCAwIEw2NSAwIEwxMDAgMjY1IFE2MiAyNjAgMzUgMjUwIFoiIGZpbGw9IiNlNTFjMmEiLz4KICA8cGF0aCBkPSJNMTI1IDAgTDE4NSAwIEwxODUgMjcwIFExNDUgMjc1IDEwMCAyNjUgWiIgZmlsbD0iI2U1MWMyYSIvPgogIDxwYXRoIGQ9Ik0yNDUgMCBMMjg1IDAgTDI1MCAyNTAgUTIzMCAyNjAgMjA1IDI2NSBaIiBmaWxsPSIjZTUxYzJhIi8+CiAgPGcgZmlsbD0iI2ZmZjRjOCI+CiAgICA8Y2lyY2xlIGN4PSI0MiIgY3k9Ii0xMCIgcj0iMzgiLz48Y2lyY2xlIGN4PSI5MSIgY3k9Ii0yMCIgcj0iNDMiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSItMTIiIHI9IjQyIi8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iLTE4IiByPSI0MCIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9Ii04IiByPSIzOCIvPgogICAgPGNpcmNsZSBjeD0iNzUiIGN5PSItNDIiIHI9IjM0Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iLTQ4IiByPSIzNSIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9Ii00MiIgcj0iMzQiLz4KICA8L2c+CjwvZz4KCjwhLS0gZmlsbSByZWVsIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDUgNDk1KSByb3RhdGUoOCkiIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICA8Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMTE4IiBmaWxsPSIjMjUyZDMyIiBzdHJva2U9IiM3NjgzOGEiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIyOSIgZmlsbD0iIzEwMTQxNyIgc3Ryb2tlPSIjODk5NDlhIiBzdHJva2Utd2lkdGg9IjciLz4KICA8ZyBmaWxsPSIjMGMxMDEzIiBzdHJva2U9IiM3YTg3OGQiIHN0cm9rZS13aWR0aD0iNSI+CiAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9Ii02OCIgcng9IjIyIiByeT0iMzUiLz4KICAgIDxlbGxpcHNlIGN4PSI2NSIgY3k9Ii0yMCIgcng9IjM1IiByeT0iMjIiIHRyYW5zZm9ybT0icm90YXRlKDU1IDY1IC0yMCkiLz4KICAgIDxlbGxpcHNlIGN4PSI0MiIgY3k9IjU1IiByeD0iMzUiIHJ5PSIyMiIgdHJhbnNmb3JtPSJyb3RhdGUoMTI1IDQyIDU1KSIvPgogICAgPGVsbGlwc2UgY3g9Ii00MiIgY3k9IjU1IiByeD0iMzUiIHJ5PSIyMiIgdHJhbnNmb3JtPSJyb3RhdGUoNTUgLTQyIDU1KSIvPgogICAgPGVsbGlwc2UgY3g9Ii02NSIgY3k9Ii0yMCIgcng9IjM1IiByeT0iMjIiIHRyYW5zZm9ybT0icm90YXRlKDEyNSAtNjUgLTIwKSIvPgogIDwvZz4KPC9nPgoKCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NTAgMTA1KSByb3RhdGUoMykiIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICA8cmVjdCB3aWR0aD0iMzEwIiBoZWlnaHQ9IjUyMCIgcng9IjE0IiBmaWxsPSIjMTExODIwIiBzdHJva2U9IiM1MjYxNmIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDwhLS0gY2luZW1hdGljIGJsdWUvcmVkIHJpbSBsaWdodCAtLT4KICA8ZWxsaXBzZSBjeD0iMTU1IiBjeT0iMTQ1IiByeD0iMTA1IiByeT0iMTIwIiBmaWxsPSIjMjQzOTRhIi8+CiAgPGVsbGlwc2UgY3g9IjgyIiBjeT0iMTcwIiByeD0iNDgiIHJ5PSIxMzUiIGZpbGw9IiNiMDFlMmQiIG9wYWNpdHk9Ii4zMiIvPgogIDxlbGxpcHNlIGN4PSIyMzUiIGN5PSIxNzAiIHJ4PSI0MiIgcnk9IjE0MCIgZmlsbD0iIzJkOGJiNCIgb3BhY2l0eT0iLjI1Ii8+CiAgPCEtLSBnZW5lcmljIG1hbGUgY2hhcmFjdGVyIC0tPgogIDxjaXJjbGUgY3g9IjE1NSIgY3k9IjEzNSIgcj0iNjIiIGZpbGw9IiNiOTg0NjciLz4KICA8cGF0aCBkPSJNOTYgMTMyIFExMDUgNjUgMTU4IDY2IFEyMTEgNjYgMjE5IDEzMiBRMTkzIDEwMSAxNTUgMTA4IFExMTkgMTAxIDk2IDEzMloiIGZpbGw9IiMxNTE5MWQiLz4KICA8ZWxsaXBzZSBjeD0iMTMyIiBjeT0iMTQxIiByeD0iNyIgcnk9IjUiIGZpbGw9IiMxNzE3MTciLz4KICA8ZWxsaXBzZSBjeD0iMTc4IiBjeT0iMTQxIiByeD0iNyIgcnk9IjUiIGZpbGw9IiMxNzE3MTciLz4KICA8cGF0aCBkPSJNMTM3IDE3MSBRMTU1IDE4MSAxNzQgMTcxIiBmaWxsPSJub25lIiBzdHJva2U9IiM1NDJmMmIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTk1IDIxNSBRMTU1IDE4MCAyMTUgMjE1IEwyNTAgNDc1IEw2MCA0NzVaIiBmaWxsPSIjMjAyYjM1Ii8+CiAgPHBhdGggZD0iTTEwNSAyMjAgUTE1NSAyNTAgMjA1IDIyMCBMMTkxIDQ3NSBMMTE5IDQ3NVoiIGZpbGw9IiMwYjEwMTUiLz4KICA8cGF0aCBkPSJNMTA1IDI1MCBMNTUgMzU1IEwxMDUgMzc1IEwxMzUgMzEwWiIgZmlsbD0iIzE4MjIyYiIvPgogIDxwYXRoIGQ9Ik0yMDUgMjUwIEwyNTUgMzU1IEwyMDUgMzc1IEwxNzUgMzEwWiIgZmlsbD0iIzE4MjIyYiIvPgogIDx0ZXh0IHg9IjE1NSIgeT0iNTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZWVmM2Y2IgogICAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjUiPkFDVElPTjwvdGV4dD4KPC9nPgoKPCEtLSBkYXJrIGNlbnRlciBmb2N1cyAtLT4KPGVsbGlwc2UgY3g9Ijk2MCIgY3k9IjM1MCIgcng9IjYxMCIgcnk9IjMwMCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjIyIi8+CjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9Ijc2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjQwIiBvcGFjaXR5PSIuMjUiLz4KPC9zdmc+');
+background-size:cover;
+background-position:center center;
+background-repeat:no-repeat;
+}
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(90deg,rgba(0,0,0,.70) 0%,rgba(0,0,0,.28) 43%,rgba(0,0,0,.66) 100%),
+linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,.22) 50%,rgba(5,5,5,.98) 100%);
+z-index:1;
+}
+.hero-inner{position:relative;z-index:2;width:min(980px,92%);padding:35px 0 20px}
+.hero h1{font-size:clamp(38px,4.9vw,68px);line-height:1.04;margin:0 auto 18px;font-weight:900;letter-spacing:-2.5px;max-width:1000px;text-shadow:0 4px 18px rgba(0,0,0,.65)}
+.hero p{font-size:18px;color:#f1f1f1;margin:0 auto 30px;max-width:760px;line-height:1.6;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.search{display:flex;background:#fff;padding:5px;border-radius:50px;width:min(810px,100%);margin:auto;box-shadow:0 8px 35px rgba(0,0,0,.35)}
+.search input{flex:1;border:0;outline:0;padding:16px 21px;border-radius:50px;font-size:16px;min-width:0;color:#222}
+.search button{border:0;background:#e50914;color:#fff;border-radius:50px;padding:0 28px;font-weight:800;cursor:pointer}
+.hero-links{margin-top:24px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.hero-links a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:9px 16px;border-radius:25px;font-size:14px}
+.hero-links a:hover{background:#e50914;border-color:#e50914}
+/* HERO -> LATEST CINEMATIC DIVIDER */
+.hero-divider{
+position:relative;
+height:86px;
+margin-top:-2px;
+background:#050505;
+overflow:hidden;
+z-index:3;
+}
+.hero-divider:before{
+content:"";
+position:absolute;
+left:-8%;
+right:-8%;
+top:-48px;
+height:90px;
+border-top:3px solid #e50914;
+border-radius:50% 50% 0 0 / 100% 100% 0 0;
+box-shadow:0 -1px 18px rgba(229,9,20,.85),0 -5px 42px rgba(255,0,90,.22);
+}
+.divider-curve{
+position:absolute;
+left:-10%;
+right:-10%;
+top:-45px;
+height:95px;
+border-top:2px solid rgba(255,42,137,.95);
+border-radius:50% 50% 0 0 / 100% 100% 0 0;
+filter:drop-shadow(0 0 8px rgba(255,42,137,.8));
+}
+.divider-curve-two{
+top:-38px;
+border-top:1px solid rgba(60,100,255,.45);
+filter:drop-shadow(0 0 16px rgba(50,80,255,.55));
+}
+.divider-glow{
+position:absolute;
+left:50%;
+top:0;
+width:70%;
+height:70px;
+transform:translateX(-50%);
+background:radial-gradient(ellipse at center,rgba(25,70,255,.22) 0%,rgba(20,20,80,.08) 35%,transparent 70%);
+filter:blur(7px);
+}
+/* CONTENT */
+.content{background:#0b0b0b;padding:10px 0 70px}
+.section{margin:35px auto 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-head h2{font-size:25px;margin:0;font-weight:800}
+.section-head h2:before{content:"";display:inline-block;width:5px;height:25px;background:#e50914;border-radius:2px;margin-right:10px;vertical-align:-4px}
+.view-all{color:#bbb;font-size:13px;font-weight:700}
+.view-all:hover{color:#e50914}
+/* NETFLIX STYLE HORIZONTAL ROW */
+.row-wrap{position:relative}
+.movie-row{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:5px 3px 18px;scroll-behavior:smooth;scrollbar-width:none}
+.movie-row::-webkit-scrollbar{display:none}
+.row-arrow{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:58px;border:0;border-radius:8px;background:rgba(0,0,0,.82);color:#fff;font-size:28px;cursor:pointer;z-index:5;box-shadow:0 3px 15px rgba(0,0,0,.4)}
+.row-arrow:hover{background:#e50914}
+.row-arrow.left{left:-12px}
+.row-arrow.right{right:-12px}
+.fox-section-ad{width:100%;max-width:728px;min-height:90px;margin:18px auto 8px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent}
+.fox-section-ad iframe{max-width:100%}
+@media(max-width:750px){.fox-section-ad{display:none!important}}
+.card{flex:0 0 190px;background:#151515;border-radius:8px;overflow:hidden;position:relative;transition:transform .22s ease,box-shadow .22s ease;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.card:hover{transform:scale(1.06);z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.poster{height:275px;background:#202020;position:relative;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .poster img{transform:scale(1.04)}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.5));pointer-events:none}
+.no-image{height:100%;display:flex;align-items:center;justify-content:center;color:#777;font-size:13px}
+.card-video-thumb{display:block;width:100%;height:100%;object-fit:cover;background:#111;pointer-events:none}.poster{position:relative}.poster .card-video-thumb{position:absolute;inset:0}.poster>img,.poster>.card-video-thumb{height:100%;min-height:0}.card-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(230,0,20,.94);border:3px solid rgba(255,255,255,.95);box-shadow:0 6px 22px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:25px;line-height:1;z-index:3;padding-left:4px}.card:hover .card-play{transform:translate(-50%,-50%) scale(1.08)}
+.youtube-thumb-fallback{position:absolute;inset:0;background:#111 url("https://www.gstatic.com/youtube/img/branding/youtubelogo/svg/youtubelogo.svg") center/90px auto no-repeat;filter:brightness(.35)}
+.card-info{padding:11px 12px 13px}
+.card-title{font-size:15px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-date{font-size:11px;color:#888;margin-top:6px}
+.number{position:absolute;left:7px;bottom:4px;font-size:58px;line-height:1;font-weight:900;color:rgba(255,255,255,.82);text-shadow:2px 2px 5px #000;font-style:italic;z-index:2}
+/* FEATURED */
+.feature-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.feature{min-height:250px;border-radius:9px;overflow:hidden;position:relative;background:#1a1a1a}
+.feature img{width:100%;height:100%;object-fit:cover}
+.feature-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 65%);padding:22px;display:flex;align-items:flex-end}
+.feature-title{font-size:21px;font-weight:800}
+/* EMPTY / LOADING */
+.row-message{color:#777;padding:25px 0;font-size:14px}
+/* FOOTER */
+footer{background:#050505;border-top:1px solid #222;color:#777;padding:35px 0;text-align:center;font-size:13px}
+/* ADSTERRA BANNER SLOT */
+.fox-ad-slot{display:block;width:100%;min-height:90px;margin:18px auto 22px;text-align:center;overflow-x:auto;overflow-y:hidden;clear:both}
+.fox-ad-slot iframe{display:block;margin:0 auto;border:0;max-width:100%}
+.fox-ad-top{min-height:90px;padding:0 8px}
+/* SINGLE POST */
+.single-page{background:#0b0b0b;min-height:calc(100vh - 72px);padding:45px 0 70px}
+.single-shell{max-width:900px;margin:auto;background:#151515;border:1px solid #292929;border-radius:12px;overflow:hidden}
+.single-head{padding:30px 34px 18px}
+.single-head h1{margin:0 0 12px;font-size:clamp(30px,5vw,52px);line-height:1.12}
+.single-meta{color:#888;font-size:13px}
+/* ADSTERra banner placements */
+.fox-ad-slot{width:100%;max-width:100%;min-height:90px;margin:18px auto;text-align:center;overflow:hidden;clear:both;display:block}
+.fox-ad-slot iframe{width:728px;height:90px;max-width:100%;border:0;display:block;margin:0 auto}
+.fox-ad-slot img,.fox-ad-slot iframe{max-width:100%}
+.fox-ad-top{padding:0 18px 18px}
+.fox-ad-after-video{padding:8px 0 18px}
+.single-cover{display:block;width:100%;max-height:600px;object-fit:cover}
+.single-body{padding:30px 34px;color:#ddd;font-size:17px;line-height:1.9;overflow-wrap:anywhere}
+.single-body img{max-width:100%;height:auto;border-radius:9px}
+/* YouTube-style compact movie player */
+.single-body video{display:block;width:100%;max-width:760px;aspect-ratio:16/9;height:auto;margin:24px auto 28px;background:#000;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.45);object-fit:contain}
+.single-body video::-webkit-media-controls-panel{background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.single-body iframe.youtube-player{width:100%;max-width:760px;aspect-ratio:16/9;height:auto;display:block;margin:24px auto 28px;border:0;border-radius:10px;background:#000}
+.single-body a{color:#e50914}
+.back-home{display:inline-block;margin-top:25px;background:#e50914;color:#fff!important;padding:10px 18px;border-radius:25px;font-weight:700}
+@media(max-width:600px){.single-page{padding:25px 0 50px}.single-head,.single-body{padding:22px 18px}.single-body{font-size:16px}}
+/* REQUIRED BLOGGER SECTION */
+#bloggerRequiredSection{display:none!important}
+@media(max-width:800px){
+.menu{gap:15px}
+.menu a:nth-child(3){display:none}
+.feature-row{grid-template-columns:1fr 1fr}
+.feature:first-child{grid-column:1/-1}
+}
+@media(max-width:550px){
+.site-header,.nav{height:62px}
+.logo{font-size:23px}
+.menu a{font-size:13px}
+.menu a:nth-child(2){display:none}
+.hero{min-height:calc(100vh - 62px)}
+.hero h1{letter-spacing:-1.5px}
+.hero p{font-size:15px}
+.search input{padding:14px}
+.search button{padding:0 20px}
+.card{flex-basis:145px}
+.poster{height:210px}
+.row-arrow{width:34px;height:48px;font-size:23px}
+.row-arrow.left{left:-7px}.row-arrow.right{right:-7px}
+.section-head h2{font-size:21px}
+.feature-row{display:block}
+.feature{height:220px;margin-bottom:12px}
+}
+@media(max-width:700px){
+.hero-divider{height:65px}
+.hero-divider:before{top:-34px;height:65px}
+.divider-curve{top:-32px;height:70px}
+.divider-curve-two{top:-27px}
+}
+@media(max-width:700px){
+.hero{height:600px;min-height:600px;background-position:58% center}
+.hero-inner{padding:30px 0 15px}
+.hero h1{font-size:38px;letter-spacing:-1.5px}
+.hero p{font-size:15px;margin-bottom:22px}
+.search{width:96%}
+.search input{padding:14px 15px;font-size:14px}
+.search button{padding:0 20px}
+.hero-links{gap:8px;margin-top:18px}
+.hero-links a{padding:8px 13px}
+}
+/* ===== FOX MOVIE &#8212; UPLOADED REFERENCE DESIGN ===== */
+.site-header{
+height:76px;
+background:#070707;
+border-bottom:1px solid rgba(255,255,255,.12);
+}
+.nav{
+height:76px;
+width:min(1580px,86%);
+}
+.logo{
+font-size:38px;
+line-height:1;
+font-weight:800;
+letter-spacing:-1.7px;
+white-space:nowrap;
+}
+.logo-fox{color:#e50914}
+.logo-movie{color:#fff}
+.menu{gap:34px}
+.menu a{
+color:#fff;
+font-size:17px;
+font-weight:700;
+transition:.2s ease;
+}
+.menu a:hover{color:#e50914}
+/* Hero: full-width cinematic banner like the supplied reference */
+.hero{
+height:585px !important;
+min-height:585px !important;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background-size:cover !important;
+background-position:center center !important;
+background-repeat:no-repeat !important;
+position:relative;
+}
+.hero:before{
+background:
+linear-gradient(90deg,rgba(0,0,0,.70) 0%,rgba(0,0,0,.22) 48%,rgba(0,0,0,.72) 100%),
+linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.12) 48%,rgba(0,0,0,.92) 100%) !important;
+}
+.hero-inner{
+width:min(1080px,90%) !important;
+padding:10px 0 20px !important;
+margin:0 auto !important;
+text-align:center !important;
+}
+.hero h1{
+max-width:1050px !important;
+margin:0 auto 18px !important;
+font-size:clamp(44px,4.1vw,66px) !important;
+line-height:1.04 !important;
+font-weight:800 !important;
+letter-spacing:-1.5px !important;
+text-shadow:0 4px 28px rgba(0,0,0,.85) !important;
+}
+.hero p{
+max-width:850px !important;
+margin:0 auto 28px !important;
+font-size:19px !important;
+line-height:1.45 !important;
+color:#f2f2f2 !important;
+text-shadow:0 2px 12px rgba(0,0,0,.9) !important;
+}
+.search{
+width:min(820px,92%) !important;
+height:70px !important;
+margin:0 auto 26px !important;
+padding:5px !important;
+display:flex !important;
+align-items:center !important;
+background:#fff !important;
+border-radius:40px !important;
+box-shadow:0 10px 40px rgba(0,0,0,.42) !important;
+}
+.search input{
+flex:1 !important;
+min-width:0 !important;
+height:60px !important;
+border:0 !important;
+outline:0 !important;
+background:transparent !important;
+color:#333 !important;
+padding:0 25px !important;
+font-size:18px !important;
+border-radius:34px !important;
+}
+.search input::placeholder{color:#777}
+.search button{
+flex:0 0 auto !important;
+height:60px !important;
+min-width:145px !important;
+border:0 !important;
+border-radius:32px !important;
+background:#e50914 !important;
+color:#fff !important;
+font-size:17px !important;
+font-weight:800 !important;
+cursor:pointer !important;
+}
+.hero-links{
+margin-top:0 !important;
+display:flex !important;
+justify-content:center !important;
+gap:14px !important;
+flex-wrap:wrap !important;
+}
+.hero-links a{
+padding:11px 22px !important;
+border-radius:26px !important;
+background:rgba(35,35,35,.82) !important;
+border:1px solid rgba(255,255,255,.22) !important;
+color:#fff !important;
+font-size:15px !important;
+backdrop-filter:blur(7px) !important;
+}
+.hero-links a:hover{
+background:#e50914 !important;
+border-color:#e50914 !important;
+}
+/* Curved neon transition exactly between hero and Latest */
+.hero-divider{
+height:88px !important;
+margin-top:-1px !important;
+background:#030405 !important;
+position:relative !important;
+overflow:hidden !important;
+}
+.hero-divider:before{
+content:"" !important;
+position:absolute !important;
+left:-7% !important;
+right:-7% !important;
+top:-49px !important;
+height:100px !important;
+border-top:3px solid #ff1744 !important;
+border-radius:50% 50% 0 0 / 100% 100% 0 0 !important;
+box-shadow:
+0 -3px 18px rgba(255,23,68,.85),
+0 -8px 42px rgba(255,0,120,.42),
+0 -12px 70px rgba(0,85,255,.30) !important;
+}
+.hero-divider .divider-curve{
+left:-7% !important;
+right:-7% !important;
+top:-44px !important;
+height:96px !important;
+border-top:2px solid rgba(255,70,170,.95) !important;
+border-radius:50% 50% 0 0 / 100% 100% 0 0 !important;
+}
+.hero-divider .divider-curve-two{
+top:-39px !important;
+border-top:1px solid rgba(55,100,255,.70) !important;
+}
+.hero-divider .divider-glow{
+left:25% !important;
+width:50% !important;
+top:0 !important;
+height:65px !important;
+background:radial-gradient(ellipse at center,rgba(20,80,255,.26),transparent 68%) !important;
+}
+/* Latest and other rows */
+.content{
+background:#030405 !important;
+margin-top:0 !important;
+}
+.section-head{
+margin-top:0 !important;
+}
+.section-title{
+font-size:30px !important;
+font-weight:800 !important;
+}
+.section-title:before{
+width:7px !important;
+border-radius:4px !important;
+background:#e50914 !important;
+}
+/* Mobile */
+@media(max-width:700px){
+.site-header,.nav{height:64px}
+.nav{width:92%}
+.logo{font-size:27px}
+.menu{gap:13px}
+.menu a{font-size:13px}
+.hero{height:530px !important;min-height:530px !important}
+.hero-inner{width:94% !important;padding-top:0 !important}
+.hero h1{
+font-size:39px !important;
+line-height:1.05 !important;
+letter-spacing:-.8px !important;
+}
+.hero p{font-size:15px !important;margin-bottom:20px !important}
+.search{
+width:96% !important;
+height:58px !important;
+}
+.search input{
+height:48px !important;
+padding:0 15px !important;
+font-size:14px !important;
+}
+.search button{
+height:48px !important;
+min-width:102px !important;
+font-size:14px !important;
+}
+.hero-links{gap:7px !important}
+.hero-links a{
+padding:9px 13px !important;
+font-size:13px !important;
+}
+}
+/* ===== FOX MOVIE HERO &#8212; REFERENCE IMAGE STYLE ===== */
+.site-header{
+height:72px;
+background:#070707;
+border-bottom:1px solid rgba(255,255,255,.10);
+}
+.nav{
+width:min(1580px,86%);
+height:72px;
+}
+.logo{
+font-size:38px;
+font-weight:800;
+letter-spacing:-1.5px;
+}
+.logo-fox{color:#e50914}
+.logo-movie{color:#fff}
+.menu{gap:32px}
+.menu a{font-size:16px;font-weight:700;color:#fff}
+.menu a:hover{color:#e50914}
+/* Full cinematic hero */
+.hero{
+height:590px !important;
+min-height:590px !important;
+position:relative !important;
+display:flex !important;
+align-items:center !important;
+justify-content:center !important;
+overflow:hidden !important;
+background-size:cover !important;
+background-position:center center !important;
+background-repeat:no-repeat !important;
+}
+.hero:before{
+content:"" !important;
+position:absolute !important;
+inset:0 !important;
+z-index:0 !important;
+background:
+linear-gradient(90deg,rgba(0,0,0,.70),rgba(0,0,0,.25) 50%,rgba(0,0,0,.72)),
+linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.22) 48%,rgba(0,0,0,.90)) !important;
+}
+.hero-inner{
+position:relative !important;
+z-index:2 !important;
+width:min(1000px,92%) !important;
+margin:0 auto !important;
+padding:0 !important;
+text-align:center !important;
+}
+.hero h1{
+margin:0 auto 20px !important;
+max-width:1100px !important;
+color:#fff !important;
+font-size:clamp(42px,4.2vw,68px) !important;
+line-height:1.04 !important;
+font-weight:800 !important;
+letter-spacing:-1.5px !important;
+text-shadow:0 4px 25px rgba(0,0,0,.85) !important;
+}
+.hero p{
+margin:0 auto 28px !important;
+max-width:850px !important;
+color:#fff !important;
+font-size:19px !important;
+line-height:1.45 !important;
+text-shadow:0 2px 12px rgba(0,0,0,.9) !important;
+}
+/* White pill search */
+.search{
+width:min(820px,92%) !important;
+height:70px !important;
+margin:0 auto 28px !important;
+padding:5px !important;
+display:flex !important;
+align-items:center !important;
+background:#fff !important;
+border-radius:40px !important;
+box-shadow:0 12px 40px rgba(0,0,0,.40) !important;
+}
+.search input{
+flex:1 !important;
+height:60px !important;
+min-width:0 !important;
+border:0 !important;
+outline:0 !important;
+padding:0 25px !important;
+background:transparent !important;
+color:#333 !important;
+font-size:18px !important;
+}
+.search input::placeholder{color:#777}
+.search button{
+height:60px !important;
+min-width:145px !important;
+padding:0 28px !important;
+border:0 !important;
+border-radius:32px !important;
+background:#e50914 !important;
+color:#fff !important;
+font-size:17px !important;
+font-weight:800 !important;
+}
+/* Category pills */
+.hero-links{
+display:flex !important;
+justify-content:center !important;
+gap:14px !important;
+flex-wrap:wrap !important;
+}
+.hero-links a{
+padding:11px 23px !important;
+border-radius:25px !important;
+background:rgba(30,30,30,.78) !important;
+border:1px solid rgba(255,255,255,.22) !important;
+color:#fff !important;
+backdrop-filter:blur(8px) !important;
+}
+.hero-links a:hover{
+background:#e50914 !important;
+border-color:#e50914 !important;
+}
+/* Curved neon transition */
+.hero-divider{
+height:92px !important;
+margin-top:-1px !important;
+position:relative !important;
+overflow:hidden !important;
+background:#030405 !important;
+}
+.hero-divider:before{
+content:"" !important;
+position:absolute !important;
+left:-6% !important;
+right:-6% !important;
+top:-48px !important;
+height:98px !important;
+border-top:3px solid #ff1744 !important;
+border-radius:50% 50% 0 0 / 100% 100% 0 0 !important;
+box-shadow:
+0 -3px 18px rgba(255,23,68,.90),
+0 -8px 42px rgba(255,0,120,.46),
+0 -12px 70px rgba(0,95,255,.34) !important;
+}
+.hero-divider .divider-glow{
+position:absolute !important;
+left:25% !important;
+width:50% !important;
+top:0 !important;
+height:65px !important;
+background:radial-gradient(ellipse at center,rgba(0,90,255,.28),transparent 68%) !important;
+}
+/* Latest starts directly after the curved divider */
+.content{
+margin-top:0 !important;
+padding-top:0 !important;
+background:#030405 !important;
+}
+.section-title{
+font-size:30px !important;
+font-weight:800 !important;
+}
+.section-title:before{
+width:7px !important;
+background:#e50914 !important;
+border-radius:4px !important;
+}
+/* Mobile */
+@media(max-width:700px){
+.site-header,.nav{height:64px}
+.nav{width:92%}
+.logo{font-size:27px}
+.menu{gap:12px}
+.menu a{font-size:12px}
+.hero{height:530px !important;min-height:530px !important}
+.hero-inner{width:94% !important}
+.hero h1{font-size:38px !important;line-height:1.05 !important}
+.hero p{font-size:15px !important;margin-bottom:20px !important}
+.search{width:96% !important;height:58px !important}
+.search input{height:48px !important;font-size:14px !important;padding:0 15px !important}
+.search button{height:48px !important;min-width:105px !important;font-size:14px !important}
+.hero-links{gap:7px !important}
+.hero-links a{padding:9px 13px !important;font-size:13px !important}
+}
+/* ===== FINAL HERO BACKDROP FROM USER'S REFERENCE COMPOSITION ===== */
+.hero{
+background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9Ijc2MCIgdmlld0JveD0iMCAwIDE5MjAgNzYwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTgyYjM4Ii8+CiAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzA2MTAxYiIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjQxMzEzIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJsdWUiIGN4PSIzNCUiIGN5PSIzNSUiIHI9IjUyJSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyYzliZDEiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDEwMWQiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJyZWQiIGN4PSI4NCUiIGN5PSI0NSUiIHI9IjQ4JSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZTFkMjUiIHN0b3Atb3BhY2l0eT0iLjQ1Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxODA2MDciIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJwb3N0ZXIxIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE4MzY0YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA5MGYxOCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJwb3N0ZXIyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzVhMTgyMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEzMDgwYiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0iZ2xvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTAiLz48L2ZpbHRlcj4KICA8ZmlsdGVyIGlkPSJzaGFkb3ciPjxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxNiIgc3RkRGV2aWF0aW9uPSIxNiIgZmxvb2Qtb3BhY2l0eT0iLjY1Ii8+PC9maWx0ZXI+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iNzYwIiBmaWxsPSJ1cmwoI2JnKSIvPgo8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSI3NjAiIGZpbGw9InVybCgjYmx1ZSkiLz4KPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iNzYwIiBmaWxsPSJ1cmwoI3JlZCkiLz4KCjwhLS0gcmlnaHQtc2lkZSBjaW5lbWF0aWMgcG9zdGVyIHdhbGwgLS0+CjxnIG9wYWNpdHk9Ii44MiIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMzAgNjApIHJvdGF0ZSgtNCkiPgogICAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNjAiIHJ4PSIxMiIgZmlsbD0idXJsKCNwb3N0ZXIxKSIvPgogICAgPGNpcmNsZSBjeD0iMTI1IiBjeT0iMTM1IiByPSI1OCIgZmlsbD0iIzI0M2Q1MSIvPgogICAgPHBhdGggZD0iTTM1IDMyNSBRMTI1IDE4NSAyMTUgMzI1IiBmaWxsPSIjMTAxODIwIi8+CiAgICA8dGV4dCB4PSIxMjUiIHk9IjMzOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RjZTdlZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIj5DSU5FTUE8L3RleHQ+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyODUgMjUpIHJvdGF0ZSg1KSI+CiAgICA8cmVjdCB3aWR0aD0iMjUwIiBoZWlnaHQ9IjM2MCIgcng9IjEyIiBmaWxsPSJ1cmwoI3Bvc3RlcjIpIi8+CiAgICA8Y2lyY2xlIGN4PSIxMjUiIGN5PSIxMzUiIHI9IjYwIiBmaWxsPSIjNmIyODMwIi8+CiAgICA8cGF0aCBkPSJNMzAgMzMwIFExMjUgMTY1IDIyMCAzMzAiIGZpbGw9IiMxNzBhMGQiLz4KICAgIDx0ZXh0IHg9IjEyNSIgeT0iMzM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjRkNmQ2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiPk1PVklFPC90ZXh0PgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTQ1IDcwKSByb3RhdGUoLTUpIj4KICAgIDxyZWN0IHdpZHRoPSIyNTAiIGhlaWdodD0iMzYwIiByeD0iMTIiIGZpbGw9IiMxNTI1MmQiLz4KICAgIDxjaXJjbGUgY3g9IjEyNSIgY3k9IjEzOCIgcj0iNjAiIGZpbGw9IiMzMTUwNWEiLz4KICAgIDxwYXRoIGQ9Ik0yNSAzMzAgUTEyNSAxNzAgMjI1IDMzMCIgZmlsbD0iIzA5MTExNCIvPgogICAgPHRleHQgeD0iMTI1IiB5PSIzMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkOGU5ZWQiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCI+U1RPUlk8L3RleHQ+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMTAgMzk1KSByb3RhdGUoNikiPgogICAgPHJlY3Qgd2lkdGg9IjI0NSIgaGVpZ2h0PSIzMDAiIHJ4PSIxMiIgZmlsbD0iIzExMWQyOSIvPgogICAgPGNpcmNsZSBjeD0iMTIyIiBjeT0iMTEyIiByPSI0OCIgZmlsbD0iIzM0NGI2MCIvPgogICAgPHBhdGggZD0iTTI4IDI3NSBRMTIyIDE2MCAyMTcgMjc1IiBmaWxsPSIjMDgwZTE1Ii8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNjUgNDA1KSByb3RhdGUoLTQpIj4KICAgIDxyZWN0IHdpZHRoPSIyNDUiIGhlaWdodD0iMzAwIiByeD0iMTIiIGZpbGw9IiMzYTE2MWEiLz4KICAgIDxjaXJjbGUgY3g9IjEyMiIgY3k9IjExMiIgcj0iNDgiIGZpbGw9IiM3YTM0MzgiLz4KICAgIDxwYXRoIGQ9Ik0yOCAyNzUgUTEyMiAxNjAgMjE3IDI3NSIgZmlsbD0iIzE4MDkwYiIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjIwIDQwMCkgcm90YXRlKDQpIj4KICAgIDxyZWN0IHdpZHRoPSIyNDUiIGhlaWdodD0iMzAwIiByeD0iMTIiIGZpbGw9IiMxODJkM2IiLz4KICAgIDxjaXJjbGUgY3g9IjEyMiIgY3k9IjExMiIgcj0iNDgiIGZpbGw9IiM0MjYyNzMiLz4KICAgIDxwYXRoIGQ9Ik0yOCAyNzUgUTEyMiAxNjAgMjE3IDI3NSIgZmlsbD0iIzBhMTIxNyIvPgogIDwvZz4KPC9nPgoKPCEtLSBsZWZ0IGNsYXBwZXJib2FyZCAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAgOTIpIHJvdGF0ZSgtNykiIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICA8cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjM5MCIgaGVpZ2h0PSIyNjAiIHJ4PSIxMiIgZmlsbD0iIzEwMTMxNyIgc3Ryb2tlPSIjNjY3MzdiIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8cmVjdCB4PSIwIiB5PSIzNSIgd2lkdGg9IjM5MCIgaGVpZ2h0PSI3NSIgcng9IjkiIGZpbGw9IiMxNTE5MWQiIHN0cm9rZT0iIzZkNzg4MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTAgMzUgTDcwIDExMCBNOTUgMzUgTDE2NSAxMTAgTTE5MCAzNSBMMjYwIDExMCBNMjg1IDM1IEwzNTUgMTEwIiBzdHJva2U9IiNlNWVkZjEiIHN0cm9rZS13aWR0aD0iMjQiLz4KICA8cGF0aCBkPSJNMCAzNSBMNzAgMTEwIE05NSAzNSBMMTY1IDExMCBNMTkwIDM1IEwyNjAgMTEwIE0yODUgMzUgTDM1NSAxMTAiIHN0cm9rZT0iIzIwMjcyZCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWRhc2hhcnJheT0iNDIgNDUiLz4KICA8dGV4dCB4PSIzMCIgeT0iMTYwIiBmaWxsPSIjY2JkMmQ2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiPlNDRU5FPC90ZXh0PgogIDx0ZXh0IHg9IjE1MCIgeT0iMTYwIiBmaWxsPSIjY2JkMmQ2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiPlRBS0U8L3RleHQ+CiAgPHRleHQgeD0iMjY1IiB5PSIxNjAiIGZpbGw9IiNjYmQyZDYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCI+Uk9MTDwvdGV4dD4KICA8bGluZSB4MT0iMjUiIHkxPSIxODAiIHgyPSIzNjUiIHkyPSIxODAiIHN0cm9rZT0iIzU5NjM2YSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGNpcmNsZSBjeD0iNTIiIGN5PSI3MiIgcj0iMTAiIGZpbGw9IiNkOGIyNmEiLz4KICA8Y2lyY2xlIGN4PSIzMzgiIGN5PSI3MiIgcj0iMTAiIGZpbGw9IiNkOGIyNmEiLz4KPC9nPgoKPCEtLSBwb3Bjb3JuIGJ1Y2tldCAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgNDcwKSByb3RhdGUoLTUpIiBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgPHBhdGggZD0iTTAgMCBMMjg1IDAgTDI1MCAyNTAgUTE0MiAyODUgMzUgMjUwIFoiIGZpbGw9IiNmMWVlZWUiLz4KICA8cGF0aCBkPSJNMCAwIEw2NSAwIEwxMDAgMjY1IFE2MiAyNjAgMzUgMjUwIFoiIGZpbGw9IiNlNTFjMmEiLz4KICA8cGF0aCBkPSJNMTI1IDAgTDE4NSAwIEwxODUgMjcwIFExNDUgMjc1IDEwMCAyNjUgWiIgZmlsbD0iI2U1MWMyYSIvPgogIDxwYXRoIGQ9Ik0yNDUgMCBMMjg1IDAgTDI1MCAyNTAgUTIzMCAyNjAgMjA1IDI2NSBaIiBmaWxsPSIjZTUxYzJhIi8+CiAgPGcgZmlsbD0iI2ZmZjRjOCI+CiAgICA8Y2lyY2xlIGN4PSI0MiIgY3k9Ii0xMCIgcj0iMzgiLz48Y2lyY2xlIGN4PSI5MSIgY3k9Ii0yMCIgcj0iNDMiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSItMTIiIHI9IjQyIi8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iLTE4IiByPSI0MCIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9Ii04IiByPSIzOCIvPgogICAgPGNpcmNsZSBjeD0iNzUiIGN5PSItNDIiIHI9IjM0Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iLTQ4IiByPSIzNSIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9Ii00MiIgcj0iMzQiLz4KICA8L2c+CjwvZz4KCjwhLS0gZmlsbSByZWVsIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDUgNDk1KSByb3RhdGUoOCkiIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICA8Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMTE4IiBmaWxsPSIjMjUyZDMyIiBzdHJva2U9IiM3NjgzOGEiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIyOSIgZmlsbD0iIzEwMTQxNyIgc3Ryb2tlPSIjODk5NDlhIiBzdHJva2Utd2lkdGg9IjciLz4KICA8ZyBmaWxsPSIjMGMxMDEzIiBzdHJva2U9IiM3YTg3OGQiIHN0cm9rZS13aWR0aD0iNSI+CiAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9Ii02OCIgcng9IjIyIiByeT0iMzUiLz4KICAgIDxlbGxpcHNlIGN4PSI2NSIgY3k9Ii0yMCIgcng9IjM1IiByeT0iMjIiIHRyYW5zZm9ybT0icm90YXRlKDU1IDY1IC0yMCkiLz4KICAgIDxlbGxpcHNlIGN4PSI0MiIgY3k9IjU1IiByeD0iMzUiIHJ5PSIyMiIgdHJhbnNmb3JtPSJyb3RhdGUoMTI1IDQyIDU1KSIvPgogICAgPGVsbGlwc2UgY3g9Ii00MiIgY3k9IjU1IiByeD0iMzUiIHJ5PSIyMiIgdHJhbnNmb3JtPSJyb3RhdGUoNTUgLTQyIDU1KSIvPgogICAgPGVsbGlwc2UgY3g9Ii02NSIgY3k9Ii0yMCIgcng9IjM1IiByeT0iMjIiIHRyYW5zZm9ybT0icm90YXRlKDEyNSAtNjUgLTIwKSIvPgogIDwvZz4KPC9nPgoKCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NTAgMTA1KSByb3RhdGUoMykiIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICA8cmVjdCB3aWR0aD0iMzEwIiBoZWlnaHQ9IjUyMCIgcng9IjE0IiBmaWxsPSIjMTExODIwIiBzdHJva2U9IiM1MjYxNmIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDwhLS0gY2luZW1hdGljIGJsdWUvcmVkIHJpbSBsaWdodCAtLT4KICA8ZWxsaXBzZSBjeD0iMTU1IiBjeT0iMTQ1IiByeD0iMTA1IiByeT0iMTIwIiBmaWxsPSIjMjQzOTRhIi8+CiAgPGVsbGlwc2UgY3g9IjgyIiBjeT0iMTcwIiByeD0iNDgiIHJ5PSIxMzUiIGZpbGw9IiNiMDFlMmQiIG9wYWNpdHk9Ii4zMiIvPgogIDxlbGxpcHNlIGN4PSIyMzUiIGN5PSIxNzAiIHJ4PSI0MiIgcnk9IjE0MCIgZmlsbD0iIzJkOGJiNCIgb3BhY2l0eT0iLjI1Ii8+CiAgPCEtLSBnZW5lcmljIG1hbGUgY2hhcmFjdGVyIC0tPgogIDxjaXJjbGUgY3g9IjE1NSIgY3k9IjEzNSIgcj0iNjIiIGZpbGw9IiNiOTg0NjciLz4KICA8cGF0aCBkPSJNOTYgMTMyIFExMDUgNjUgMTU4IDY2IFEyMTEgNjYgMjE5IDEzMiBRMTkzIDEwMSAxNTUgMTA4IFExMTkgMTAxIDk2IDEzMloiIGZpbGw9IiMxNTE5MWQiLz4KICA8ZWxsaXBzZSBjeD0iMTMyIiBjeT0iMTQxIiByeD0iNyIgcnk9IjUiIGZpbGw9IiMxNzE3MTciLz4KICA8ZWxsaXBzZSBjeD0iMTc4IiBjeT0iMTQxIiByeD0iNyIgcnk9IjUiIGZpbGw9IiMxNzE3MTciLz4KICA8cGF0aCBkPSJNMTM3IDE3MSBRMTU1IDE4MSAxNzQgMTcxIiBmaWxsPSJub25lIiBzdHJva2U9IiM1NDJmMmIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTk1IDIxNSBRMTU1IDE4MCAyMTUgMjE1IEwyNTAgNDc1IEw2MCA0NzVaIiBmaWxsPSIjMjAyYjM1Ii8+CiAgPHBhdGggZD0iTTEwNSAyMjAgUTE1NSAyNTAgMjA1IDIyMCBMMTkxIDQ3NSBMMTE5IDQ3NVoiIGZpbGw9IiMwYjEwMTUiLz4KICA8cGF0aCBkPSJNMTA1IDI1MCBMNTUgMzU1IEwxMDUgMzc1IEwxMzUgMzEwWiIgZmlsbD0iIzE4MjIyYiIvPgogIDxwYXRoIGQ9Ik0yMDUgMjUwIEwyNTUgMzU1IEwyMDUgMzc1IEwxNzUgMzEwWiIgZmlsbD0iIzE4MjIyYiIvPgogIDx0ZXh0IHg9IjE1NSIgeT0iNTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZWVmM2Y2IgogICAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjUiPkFDVElPTjwvdGV4dD4KPC9nPgoKPCEtLSBkYXJrIGNlbnRlciBmb2N1cyAtLT4KPGVsbGlwc2UgY3g9Ijk2MCIgY3k9IjM1MCIgcng9IjYxMCIgcnk9IjMwMCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjIyIi8+CjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9Ijc2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjQwIiBvcGFjaXR5PSIuMjUiLz4KPC9zdmc+') !important;
+background-size:cover !important;
+background-position:center center !important;
+background-repeat:no-repeat !important;
+min-height:590px !important;
+height:590px !important;
+}
+.hero:before{
+background:
+linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.20) 50%,rgba(0,0,0,.62)),
+linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.20) 52%,rgba(0,0,0,.92)) !important;
+}
+.hero-inner{
+position:relative !important;
+z-index:3 !important;
+width:min(1000px,92%) !important;
+margin:0 auto !important;
+text-align:center !important;
+}
+.hero h1{
+max-width:1000px !important;
+margin:0 auto 20px !important;
+font-size:clamp(42px,4.15vw,66px) !important;
+line-height:1.04 !important;
+color:#fff !important;
+font-weight:800 !important;
+text-shadow:0 4px 26px rgba(0,0,0,.90) !important;
+}
+.search{
+width:min(820px,92%) !important;
+height:70px !important;
+margin:0 auto 27px !important;
+background:#fff !important;
+border-radius:40px !important;
+padding:5px !important;
+}
+.search input{height:60px !important;font-size:18px !important}
+.search button{height:60px !important;min-width:145px !important;border-radius:32px !important;background:#e50914 !important}
+.hero-links{justify-content:center !important;gap:14px !important}
+.hero-links a{padding:11px 22px !important;border-radius:25px !important}
+/* ===== REAL PEOPLE HERO PANELS ===== */
+.hero-real-people{
+position:absolute !important;
+inset:0 !important;
+z-index:1 !important;
+pointer-events:none !important;
+overflow:hidden !important;
+}
+.real-people-photo{
+position:absolute !important;
+top:9% !important;
+bottom:7% !important;
+width:31% !important;
+border-radius:18px !important;
+background-size:cover !important;
+background-position:center !important;
+box-shadow:0 20px 55px rgba(0,0,0,.55) !important;
+opacity:.86 !important;
+filter:saturate(.88) contrast(1.04) !important;
+}
+.real-people-photo-1{
+right:2.5% !important;
+background-image:
+linear-gradient(90deg,rgba(0,0,0,.02),rgba(0,0,0,.25)),
+url('https://images.pexels.com/photos/7234236/pexels-photo-7234236.jpeg') !important;
+}
+.real-people-photo-2{
+right:29.5% !important;
+width:22% !important;
+top:18% !important;
+bottom:14% !important;
+opacity:.48 !important;
+background-image:
+linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.12)),
+url('https://images.pexels.com/photos/7991380/pexels-photo-7991380.jpeg') !important;
+}
+.hero:after{
+content:"" !important;
+position:absolute !important;
+inset:0 !important;
+z-index:2 !important;
+pointer-events:none !important;
+background:
+linear-gradient(90deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.50) 30%,rgba(0,0,0,.60) 68%,rgba(0,0,0,.12) 100%),
+linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.12) 55%,rgba(0,0,0,.88) 100%) !important;
+}
+.hero-inner{z-index:4 !important}
+@media(max-width:900px){
+.real-people-photo-1{right:-6% !important;width:48% !important;opacity:.42 !important}
+.real-people-photo-2{right:28% !important;width:32% !important;opacity:.24 !important}
+}
+@media(max-width:700px){
+.hero-real-people{display:none !important}
+}
+/* ===== FINAL REFERENCE HERO + SINGLE SMOOTH CURVE ===== */
+.hero{
+height:590px !important;
+min-height:590px !important;
+overflow:hidden !important;
+background-position:center center !important;
+}
+.hero-inner{transform:translateY(-8px) !important}
+.hero h1{font-size:clamp(42px,4.15vw,66px) !important;max-width:1050px !important;margin-bottom:18px !important}
+.hero p{font-size:18px !important;max-width:820px !important;margin-bottom:28px !important}
+.search{width:min(820px,92%) !important;height:70px !important}
+.search input{font-size:18px !important}
+.hero-links{gap:14px !important}
+.hero-links a{padding:11px 23px !important}
+/* The divider is one clean U-shaped neon arc, not multiple waves. */
+.hero-divider{
+height:105px !important;
+margin-top:-1px !important;
+position:relative !important;
+overflow:hidden !important;
+background:#030405 !important;
+}
+.hero-divider:before,
+.hero-divider .divider-glow,
+.hero-divider .divider-curve,
+.hero-divider .divider-curve-two{display:none !important}
+.smooth-hero-curve{
+position:absolute !important;
+left:0 !important;
+top:-1px !important;
+width:100% !important;
+height:135px !important;
+display:block !important;
+overflow:visible !important;
+}
+.content{
+margin-top:0 !important;
+padding-top:0 !important;
+background:#030405 !important;
+}
+.content > .container{padding-top:0 !important}
+.section:first-child{margin-top:0 !important;padding-top:2px !important}
+@media(max-width:700px){
+.hero{height:520px !important;min-height:520px !important}
+.smooth-hero-curve{height:105px !important}
+.hero-divider{height:78px !important}
+.hero-inner{transform:none !important}
+}
+.search-results-section{padding-top:35px}.search-results-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}@media(max-width:1100px){.search-results-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:800px){.search-results-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}@media(max-width:560px){.search-results-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+</style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
+</head>
+<body>
+<header class='site-header'>
+<div class='container nav'>
+<a class='logo' href='https://foxmovie258.blogspot.com/'><span class='logo-fox'>FOX</span>
+<span class='logo-movie'>Movie</span></a>
+<nav class='menu'>
+<a href='https://foxmovie258.blogspot.com/'>Home</a>
+<a href='/#movies'>Movie</a>
+<a href='/#drama'>Drama</a>
+<a href='/#netflix'>Netflix</a>
+<a href='/#latest'>Latest</a>
+</nav>
+</div>
+</header>
+<!-- FULL SCREEN HERO -->
+<section class='hero'>
+<div aria-hidden='true' class='hero-real-people'>
+<div class='real-people-photo real-people-photo-1'></div>
+<div class='real-people-photo real-people-photo-2'></div>
+</div>
+<div class='hero-inner'>
+<h1>Free Watch Movies & TV Show Online</h1>
+<p>Watch movies, TV shows, dramas and entertainment online in one place.</p>
+<form action='/search' class='search' method='get'>
+<input name='q' placeholder='Search movies, drama, actors...' type='text'/>
+<button type='submit'>Search</button>
+</form>
+<div class='hero-links'>
+<a href='/#latest'>Latest</a>
+<a href='/#movies'>Movies</a>
+<a href='/#drama'>Drama</a>
+<a href='/#netflix'>Netflix</a>
+</div>
+</div>
+</section>
+<!-- SMOOTH CINEMATIC CURVED HERO TRANSITION -->
+<div aria-hidden='true' class='hero-divider'>
+<svg class='smooth-hero-curve' preserveAspectRatio='none' viewBox='0 0 1200 150' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='curveGradient' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='0%' stop-color='#ff1744'></stop>
+<stop offset='28%' stop-color='#ff2b9a'></stop>
+<stop offset='50%' stop-color='#1677ff'></stop>
+<stop offset='72%' stop-color='#ff2b9a'></stop>
+<stop offset='100%' stop-color='#ff1744'></stop>
+</linearGradient>
+<filter height='300%' id='curveGlow' width='140%' x='-20%' y='-100%'>
+<feGaussianBlur result='blur' stdDeviation='7'></feGaussianBlur>
+</filter>
+</defs>
+<path d='M -20 18 Q 600 180 1220 18' fill='none' filter='url(#curveGlow)' opacity='.38' stroke='url(#curveGradient)' stroke-width='16'></path>
+<path d='M -20 18 Q 600 180 1220 18' fill='none' stroke='url(#curveGradient)' stroke-width='4'></path>
+<path d='M -20 18 Q 600 180 1220 18' fill='none' opacity='.75' stroke='#ffffff' stroke-width='1.2'></path>
+</svg>
+</div>
+<main class='content'>
+<div class='container'>
+<div id='singleView' style='display:none'>
+<section class='single-page'>
+<article class='single-shell' id='singleArticle'>
+<div class='single-head'>
+<h1 id='singleTitle'>Loading...</h1>
+<div class='single-meta' id='singleDate'></div>
+</div>
+<div class='fox-ad-slot fox-ad-top' id='foxAdTop'>
+<script type='text/javascript'>//<![CDATA[
+          atOptions = {
+            'key' : 'c14d350c00c30b2ddab43d6c2e5c7993',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        //]]></script>
+<script src='https://biomanos.org/22/c14d350c00c30b2ddab43d6c2e5c7993' type='text/javascript'></script>
+</div>
+<div id='singleCover'></div>
+<div class='single-body' id='singleBody'>Loading post...</div>
+</article>
+<!-- RELATED CONTENT ON SINGLE POST -->
+<div class='related-wrap'>
+<section class='section related-section' id='relatedLatest'>
+<div class='section-head'><h2>Latest</h2><a class='view-all' href='/'>View All</a></div>
+<div class='row-wrap'>
+<button aria-label='Previous' class='row-arrow left' onclick='scrollRow(&#39;relatedLatestRow&#39;,-1)'>&#8249;</button>
+<div class='movie-row' id='relatedLatestRow'><div class='row-message'>Loading...</div></div>
+<button aria-label='Next' class='row-arrow right' onclick='scrollRow(&#39;relatedLatestRow&#39;,1)'>&#8250;</button>
+</div>
+</section>
+<section class='section related-section' id='relatedMovie'>
+<div class='section-head'><h2>Movie</h2><a class='view-all' href='/search/label/Movie'>View All</a></div>
+<div class='row-wrap'>
+<button aria-label='Previous' class='row-arrow left' onclick='scrollRow(&#39;relatedMovieRow&#39;,-1)'>&#8249;</button>
+<div class='movie-row' id='relatedMovieRow'><div class='row-message'>Loading...</div></div>
+<button aria-label='Next' class='row-arrow right' onclick='scrollRow(&#39;relatedMovieRow&#39;,1)'>&#8250;</button>
+</div>
+</section>
+<section class='section related-section' id='relatedDrama'>
+<div class='section-head'><h2>Drama / ন&#2494;টক</h2><a class='view-all' href='/search/label/Drama'>View All</a></div>
+<div class='row-wrap'>
+<button aria-label='Previous' class='row-arrow left' onclick='scrollRow(&#39;relatedDramaRow&#39;,-1)'>&#8249;</button>
+<div class='movie-row' id='relatedDramaRow'><div class='row-message'>Loading...</div></div>
+<button aria-label='Next' class='row-arrow right' onclick='scrollRow(&#39;relatedDramaRow&#39;,1)'>&#8250;</button>
+</div>
+</section>
+<section class='section related-section' id='relatedNetflix'>
+<div class='section-head'><h2>Netflix</h2><a class='view-all' href='/search/label/Netflix'>View All</a></div>
+<div class='row-wrap'>
+<button aria-label='Previous' class='row-arrow left' onclick='scrollRow(&#39;relatedNetflixRow&#39;,-1)'>&#8249;</button>
+<div class='movie-row' id='relatedNetflixRow'><div class='row-message'>Loading...</div></div>
+<button aria-label='Next' class='row-arrow right' onclick='scrollRow(&#39;relatedNetflixRow&#39;,1)'>&#8250;</button>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id='searchView' style='display:none'>
+<section class='section search-results-section'>
+<div class='section-head'><h2 id='searchHeading'>Search Results</h2><a class='view-all' href='/'>Back Home</a></div>
+<div class='search-results-grid' id='searchResultsGrid'><div class='row-message'>Searching...</div></div>
+</section>
+</div>
+<div id='homeView'>
+<section class='section' id='latest'>
+<div class='section-head'><h2>Latest Posts</h2><a class='view-all' href='/search/label/Latest'>View All</a></div>
+<div class='row-wrap'><button aria-label='Previous' class='row-arrow left' onclick='scrollRow(&#39;latestRow&#39;,-1)'>&#8249;</button>
+<div class='movie-row' id='latestRow'><div class='row-message'>Loading latest posts...</div></div>
+<button aria-label='Next' class='row-arrow right' onclick='scrollRow(&#39;latestRow&#39;,1)'>&#8250;</button></div>
+<div aria-label='Advertisement' class='fox-section-ad' id='foxSectionAd-latest'></div>
+</section>
+<section class='section' id='movies'>
+<div class='section-head'><h2>Movie</h2><a class='view-all' href='/search/label/Movie'>View All</a></div>
+<div class='row-wrap'><button aria-label='Previous' class='row-arrow left' onclick='scrollRow(&#39;movieRow&#39;,-1)'>&#8249;</button>
+<div class='movie-row' id='movieRow'><div class='row-message'>Loading movies...</div></div>
+<button aria-label='Next' class='row-arrow right' onclick='scrollRow(&#39;movieRow&#39;,1)'>&#8250;</button></div>
+<div aria-label='Advertisement' class='fox-section-ad' id='foxSectionAd-movies'></div>
+</section>
+<section class='section' id='drama'>
+<div class='section-head'><h2>Drama / ন&#2494;টক</h2><a class='view-all' href='/search/label/Drama'>View All</a></div>
+<div class='row-wrap'><button aria-label='Previous' class='row-arrow left' onclick='scrollRow(&#39;dramaRow&#39;,-1)'>&#8249;</button>
+<div class='movie-row' id='dramaRow'><div class='row-message'>Loading drama...</div></div>
+<button aria-label='Next' class='row-arrow right' onclick='scrollRow(&#39;dramaRow&#39;,1)'>&#8250;</button></div>
+<div aria-label='Advertisement' class='fox-section-ad' id='foxSectionAd-drama'></div>
+</section>
+<section class='section' id='netflix'>
+<div class='section-head'><h2>Netflix</h2><a class='view-all' href='/search/label/Netflix'>View All</a></div>
+<div class='row-wrap'><button aria-label='Previous' class='row-arrow left' onclick='scrollRow(&#39;netflixRow&#39;,-1)'>&#8249;</button>
+<div class='movie-row' id='netflixRow'><div class='row-message'>Loading Netflix posts...</div></div>
+<button aria-label='Next' class='row-arrow right' onclick='scrollRow(&#39;netflixRow&#39;,1)'>&#8250;</button></div>
+<div aria-label='Advertisement' class='fox-section-ad' id='foxSectionAd-netflix'></div>
+</section>
+</div>
+</div>
+</main>
+<footer>
+<div class='container'>&#169; FOX MOVIE &#8212; All Rights Reserved.</div>
+</footer>
+<!-- Blogger requires at least one section -->
+<div class='hidden no-items section' id='bloggerRequiredSection'></div>
+<script type='text/javascript'>
+//<![CDATA[
+
+function initFoxSectionAds(){
+  var ids=['latest','movies','drama','netflix'];
+  var slots=ids.map(function(id){return document.getElementById('foxSectionAd-'+id);}).filter(Boolean);
+  var i=0;
+  function loadNext(){
+    if(i>=slots.length)return;
+    var slot=slots[i++];
+    window.atOptions={
+      key:'c14d350c00c30b2ddab43d6c2e5c7993',
+      format:'iframe',
+      height:90,
+      width:728,
+      params:{}
+    };
+    var sc=document.createElement('script');
+    sc.async=false;
+    sc.src='https://biomanos.org/22/c14d350c00c30b2ddab43d6c2e5c7993';
+    sc.onload=loadNext;
+    sc.onerror=loadNext;
+    slot.appendChild(sc);
+  }
+  loadNext();
+}
+
+function scrollRow(id,direction){
+  var row=document.getElementById(id);
+  if(row){row.scrollBy({left:direction*620,behavior:'smooth'});}
+}
+
+(function(){
+  var isPost = /^\/\d{4}\/\d{2}\/[^/]+\.html$/i.test(location.pathname);
+  var isSearch = /^\/search\/?$/i.test(location.pathname);
+  var home = document.getElementById('homeView');
+  var single = document.getElementById('singleView');
+  var searchView = document.getElementById('searchView');
+  if(home && !isPost && !isSearch) initFoxSectionAds();
+
+  function esc(s){
+    return String(s||'').replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function cleanUrl(u){
+    try{
+      var a=document.createElement('a'); a.href=u;
+      return a.pathname.replace(/\/$/,'').toLowerCase();
+    }catch(e){return u||'';}
+  }
+
+  function getUrl(e){
+    if(!e.link)return '#';
+    for(var i=0;i<e.link.length;i++){
+      if(e.link[i].rel==='alternate')return e.link[i].href;
+    }
+    return '#';
+  }
+
+  function getImage(e){
+    if(e.media$thumbnail && e.media$thumbnail.url)
+      return e.media$thumbnail.url.replace(/\/s72-c\//,'/s800/');
+    var html=(e.content&&e.content.$t)||(e.summary&&e.summary.$t)||'';
+    var m=html.match(/<img[^>]+src=["']([^"']+)["']/i);
+    return m?m[1]:'';
+  }
+
+  function getYouTubeId(text){
+    text=text||'';
+    var m=text.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+    return m?m[1]:'';
+  }
+
+  function getVideoUrl(e){
+    var html=(e.content&&e.content.$t)||(e.summary&&e.summary.$t)||'';
+    var m=html.match(/<source[^>]+src=["']([^"']+\.mp4(?:\?[^"']*)?)["']/i);
+    if(m)return m[1];
+    m=html.match(/<video[^>]+src=["']([^"']+\.mp4(?:\?[^"']*)?)["']/i);
+    if(m)return m[1];
+    m=html.match(/(?:href|src)=["'](https?:\/\/[^"']+\.mp4(?:\?[^"']*)?)["']/i);
+    if(m)return m[1];
+    m=html.match(/(https?:\/\/[^\s"'<>]+\.mp4(?:\?[^\s"'<>]*)?)/i);
+    if(m)return m[1];
+    var yt=getYouTubeId(html);
+    return yt?'https://www.youtube.com/embed/'+yt:'';
+  }
+
+  function getYouTubeThumb(e){
+    var html=(e.content&&e.content.$t)||(e.summary&&e.summary.$t)||'';
+    var yt=getYouTubeId(html);
+    return yt?'https://img.youtube.com/vi/'+yt+'/hqdefault.jpg':'';
+  }
+
+  function setupVideoThumbs(){
+    document.querySelectorAll('.card-video-thumb').forEach(function(v){
+      v.muted=true; v.playsInline=true; v.autoplay=false; v.loop=false;
+      v.removeAttribute('autoplay');
+      v.pause();
+      try{v.currentTime=0;}catch(e){}
+    });
+  }
+
+  function getDate(e){
+    if(!e.published||!e.published.$t)return '';
+    var d=new Date(e.published.$t);
+    return isNaN(d.getTime())?'':d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+  }
+
+  function getEntries(data){
+    return data.feed&&data.feed.entry?data.feed.entry:[];
+  }
+
+  function renderRow(id,data,numbered){
+    var row=document.getElementById(id);
+    if(!row)return;
+    var entries=getEntries(data);
+    if(!entries.length){
+      row.innerHTML='<div class="row-message">No posts found in this section.</div>';
+      return;
+    }
+    var html='';
+    entries.forEach(function(e,index){
+      var title=e.title?e.title.$t:'Untitled';
+      var url=getUrl(e), img=getImage(e), videoUrl=getVideoUrl(e), ytThumb=getYouTubeThumb(e);
+      if(!img && ytThumb) img=ytThumb;
+      var isYoutube=videoUrl && /youtube\.com\/embed\//i.test(videoUrl);
+      var media=img?( '<img src="'+esc(img)+'" alt="'+esc(title)+'"/>' + (videoUrl?'<span class="card-play" aria-hidden="true">▶</span>':'') ):
+        (videoUrl?(isYoutube?'<div class="youtube-thumb-fallback"></div><span class="card-play" aria-hidden="true">▶</span>':'<video class="card-video-thumb" muted playsinline preload="metadata"><source src="'+esc(videoUrl)+'" type="video/mp4"></video><span class="card-play" aria-hidden="true">▶</span>'):
+        '<div class="no-image">No Image</div>');
+      html+='<article class="card"><a href="'+esc(url)+'"><div class="poster">'+media+
+        (numbered?'<span class="number">'+(index+1)+'</span>':'')+
+        '</div><div class="card-info"><div class="card-title">'+esc(title)+'</div>'+
+        '<div class="card-date">'+esc(getDate(e))+'</div></div></a></article>';
+    });
+    row.innerHTML=html;
+    setupVideoThumbs();
+  }
+
+  function loadFeed(label,id,numbered){
+    var cb='FOX_'+id;
+    window[cb]=function(data){renderRow(id,data,numbered);};
+    var base='/feeds/posts/default';
+    if(label)base+='/-/'+encodeURIComponent(label);
+    var s=document.createElement('script');
+    s.src=base+'?alt=json-in-script&max-results=12&callback='+cb;
+    document.body.appendChild(s);
+    setTimeout(function(){
+      var row=document.getElementById(id);
+      if(row && row.innerHTML.indexOf('Loading')!==-1)
+        row.innerHTML='<div class="row-message">No published posts found.</div>';
+    },8000);
+  }
+
+  function renderSearchResults(data,query){
+    var grid=document.getElementById('searchResultsGrid');
+    var heading=document.getElementById('searchHeading');
+    if(!grid)return;
+    query=(query||'').trim().toLowerCase();
+    if(heading)heading.textContent=query?'Search Results for: '+query:'Search Results';
+    var entries=getEntries(data).filter(function(e){
+      var title=(e.title&&e.title.$t)||'';
+      var html=(e.content&&e.content.$t)||(e.summary&&e.summary.$t)||'';
+      var text=(title+' '+html).replace(/<[^>]*>/g,' ').toLowerCase();
+      return !query || text.indexOf(query)!==-1;
+    });
+    if(!entries.length){grid.innerHTML='<div class="row-message">No posts found for <strong>'+esc(query)+'</strong>.</div>';return;}
+    var html='';
+    entries.forEach(function(e){
+      var title=e.title?e.title.$t:'Untitled', url=getUrl(e), img=getImage(e), videoUrl=getVideoUrl(e), ytThumb=getYouTubeThumb(e);
+      if(!img && ytThumb) img=ytThumb;
+      var media=img?( '<img src="'+esc(img)+'" alt="'+esc(title)+'"/>' + (videoUrl?'<span class="card-play" aria-hidden="true">▶</span>':'') ):(videoUrl?'<div class="youtube-thumb-fallback"></div><span class="card-play" aria-hidden="true">▶</span>':'<div class="no-image">No Image</div>');
+      html+='<article class="card"><a href="'+esc(url)+'"><div class="poster">'+media+'</div><div class="card-info"><div class="card-title">'+esc(title)+'</div><div class="card-date">'+esc(getDate(e))+'</div></div></a></article>';
+    });
+    grid.innerHTML=html;
+  }
+
+  function loadSearch(query){
+    var cb='FOX_SEARCH_'+Date.now();
+    window[cb]=function(data){renderSearchResults(data,query);};
+    var s=document.createElement('script');
+    s.src='/feeds/posts/default?alt=json-in-script&max-results=150&q='+encodeURIComponent(query||'')+'&callback='+cb;
+    document.body.appendChild(s);
+    setTimeout(function(){var grid=document.getElementById('searchResultsGrid');if(grid && grid.innerHTML.indexOf('Searching')!==-1)grid.innerHTML='<div class="row-message">Search could not be completed. Please try again.</div>';},10000);
+  }
+
+  function renderSingle(data){
+    var entries=getEntries(data), target=cleanUrl(location.pathname), found=null;
+    for(var i=0;i<entries.length;i++){
+      if(cleanUrl(getUrl(entries[i]))===target){found=entries[i];break;}
+    }
+
+    if(!found){
+      document.getElementById('singleTitle').textContent='Post not found';
+      document.getElementById('singleBody').innerHTML='<p>The post could not be loaded.</p><a class="back-home" href="/">← Back to Home</a>';
+      return;
+    }
+
+    document.getElementById('singleTitle').textContent=found.title?found.title.$t:'Untitled';
+    document.getElementById('singleDate').textContent=getDate(found);
+
+    var img=getImage(found);
+    if(img)document.getElementById('singleCover').innerHTML='<img class="single-cover" src="'+esc(img)+'" alt="'+esc(found.title.$t)+'"/>';
+
+    var body=(found.content&&found.content.$t)||(found.summary&&found.summary.$t)||'';
+
+    // Make Blogger video embeds more reliable and convert bare MP4 URLs into
+    // native HTML5 players. The first post image is used as the video poster.
+    function prepareVideos(html, posterUrl){
+      var holder=document.createElement('div');
+      holder.innerHTML=html;
+
+      function isMp4(u){
+        return /\.mp4(?:[?#].*)?$/i.test((u||'').trim());
+      }
+
+      function youtubeId(u){
+        var x=(u||'').trim();
+        if(!x) return '';
+        // Supports youtube.com, m.youtube.com, youtube-nocookie.com and youtu.be
+        var m=x.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+        return m?m[1]:'';
+      }
+
+      function makeYouTube(url){
+        var id=youtubeId(url);
+        if(!id)return null;
+        var iframe=document.createElement('iframe');
+        iframe.className='youtube-player';
+        iframe.src='https://www.youtube.com/embed/'+id+'?rel=0&modestbranding=1';
+        iframe.setAttribute('title','YouTube video player');
+        iframe.setAttribute('frameborder','0');
+        iframe.setAttribute('allow','accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen','');
+        iframe.setAttribute('loading','lazy');
+        iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+        return iframe;
+      }
+
+      function makeVideo(url){
+        var v=document.createElement('video');
+        v.controls=true;
+        v.playsInline=true;
+        v.preload='metadata';
+        v.setAttribute('controlsList','nodownload');
+        v.setAttribute('webkit-playsinline','true');
+        if(posterUrl) v.setAttribute('poster', posterUrl);
+        var s=document.createElement('source');
+        s.src=url;
+        s.type='video/mp4';
+        v.appendChild(s);
+        return v;
+      }
+
+      // 1) Convert YouTube links into embedded players.
+      holder.querySelectorAll('a[href]').forEach(function(a){
+        var href=a.getAttribute('href')||'';
+        var yt=makeYouTube(href);
+        if(yt) a.parentNode.replaceChild(yt,a);
+      });
+
+      // 2) Convert YouTube iframes/links to a consistent responsive player.
+      holder.querySelectorAll('iframe[src]').forEach(function(f){
+        var src=f.getAttribute('src')||'';
+        var yt=makeYouTube(src);
+        if(yt) f.parentNode.replaceChild(yt,f);
+      });
+
+      // 3) Convert MP4 links (<a href="...mp4">) into real video players.
+      holder.querySelectorAll('a[href]').forEach(function(a){
+        var href=a.getAttribute('href')||'';
+        if(isMp4(href)){
+          a.parentNode.replaceChild(makeVideo(href),a);
+        }
+      });
+
+      // 2) Convert plain-text MP4 URLs into video players.
+      var walker=document.createTreeWalker(holder,NodeFilter.SHOW_TEXT,null,false);
+      var nodes=[], n;
+      while(n=walker.nextNode()) nodes.push(n);
+
+      nodes.forEach(function(node){
+        if(!node.parentNode || /^(SCRIPT|STYLE|VIDEO|SOURCE|A)$/i.test(node.parentNode.tagName)) return;
+        var text=node.nodeValue;
+        var re=/(https?:\/\/[^\s"'<>]+\.mp4(?:\?[^\s"'<>]*)?)/ig;
+        if(!re.test(text)) return;
+        re.lastIndex=0;
+
+        var frag=document.createDocumentFragment(), last=0, m;
+        while((m=re.exec(text))){
+          if(m.index>last) frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+          frag.appendChild(makeVideo(m[1]));
+          last=re.lastIndex;
+        }
+        if(last<text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag,node);
+      });
+
+      // 4) Convert plain-text YouTube URLs into embedded players.
+      var ytWalker=document.createTreeWalker(holder,NodeFilter.SHOW_TEXT,null,false);
+      var ytNodes=[], yn;
+      while(yn=ytWalker.nextNode()) ytNodes.push(yn);
+      ytNodes.forEach(function(node){
+        if(!node.parentNode || /^(SCRIPT|STYLE|VIDEO|SOURCE|IFRAME|A)$/i.test(node.parentNode.tagName)) return;
+        var text=node.nodeValue;
+        var re=/(https?:\/\/(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^\s<]*?&)?v=|shorts\/|live\/|embed\/)[A-Za-z0-9_-]{11}[^\s<]*|youtu\.be\/[A-Za-z0-9_-]{11}[^\s<]*))/ig;
+        if(!re.test(text)) return;
+        re.lastIndex=0;
+        var frag=document.createDocumentFragment(), last=0, m;
+        while((m=re.exec(text))){
+          if(m.index>last) frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+          var yt=makeYouTube(m[1]);
+          if(yt) frag.appendChild(yt); else frag.appendChild(document.createTextNode(m[1]));
+          last=re.lastIndex;
+        }
+        if(last<text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag,node);
+      });
+
+      // 5) Fix YouTube URLs that Blogger/editor may have placed inside a <video> element.
+      // A YouTube page URL cannot be played by HTML5 <video>; it must be an iframe embed.
+      var videoNodes=Array.from(holder.querySelectorAll('video'));
+      videoNodes.forEach(function(v){
+        var candidate=v.getAttribute('src')||'';
+        if(!candidate){
+          var srcEl=v.querySelector('source[src]');
+          if(srcEl) candidate=srcEl.getAttribute('src')||'';
+        }
+        var yt=makeYouTube(candidate);
+        if(yt){
+          v.parentNode.replaceChild(yt,v);
+        }
+      });
+
+      // 6) Normalize existing Blogger <video> elements.
+      holder.querySelectorAll('video').forEach(function(v){
+        v.controls=true;
+        v.playsInline=true;
+        v.preload='metadata';
+        v.setAttribute('webkit-playsinline','true');
+        v.setAttribute('controlsList','nodownload');
+        v.style.width='100%';
+        v.style.height='auto';
+        v.style.display='block';
+        v.style.background='#000';
+        if(posterUrl) v.setAttribute('poster', posterUrl);
+
+        if(!v.querySelector('source') && v.getAttribute('src')){
+          var source=document.createElement('source');
+          source.src=v.getAttribute('src');
+          source.type='video/mp4';
+          v.removeAttribute('src');
+          v.appendChild(source);
+        }
+
+        v.addEventListener('error',function(){
+          if(v.dataset.errorShown) return;
+          v.dataset.errorShown='1';
+          var box=document.createElement('div');
+          box.className='video-error';
+          box.innerHTML='<strong>Video could not be played.</strong><span>The MP4 host is not returning a browser-playable video. Check the direct MP4 URL in a new tab.</span>';
+          v.parentNode.insertBefore(box,v);
+        });
+      });
+
+      // Final safety pass: convert any remaining YouTube iframe/link, including Blogger's
+      // youtube-nocookie embeds, to our standard player.
+      holder.querySelectorAll('iframe[src]').forEach(function(f){
+        var src=f.getAttribute('src')||'';
+        if(!f.classList.contains('youtube-player')){
+          var yt=makeYouTube(src);
+          if(yt) f.parentNode.replaceChild(yt,f);
+        }
+      });
+
+      holder.querySelectorAll('a[href]').forEach(function(a){
+        var href=a.getAttribute('href')||'';
+        var yt=makeYouTube(href);
+        if(yt) a.parentNode.replaceChild(yt,a);
+      });
+
+      holder.querySelectorAll('iframe.youtube-player').forEach(function(f){
+        f.style.width='100%';
+        f.style.maxWidth='760px';
+        f.style.aspectRatio='16/9';
+        f.style.height='auto';
+        f.style.display='block';
+        f.style.margin='24px auto 28px';
+        f.style.border='0';
+        f.style.borderRadius='10px';
+        f.style.background='#000';
+      });
+
+      return holder.innerHTML;
+    }
+
+    var prepared=prepareVideos(body, img || '');
+
+    // The first image is already displayed as the post cover.
+    // Remove the same first image from the body so it does not appear twice.
+    var cleaner=document.createElement('div');
+    cleaner.innerHTML=prepared;
+    var coverEl=document.querySelector('#singleCover img');
+    if(coverEl){
+      var coverSrc=coverEl.getAttribute('src')||'';
+      var firstBodyImg=cleaner.querySelector('img');
+      if(firstBodyImg){
+        var bodySrc=firstBodyImg.getAttribute('src')||'';
+        function normalizeImg(u){
+          return (u||'').replace(/\/s\d+(?:-c)?\//,'/s800/').split('?')[0];
+        }
+        if(normalizeImg(bodySrc)===normalizeImg(coverSrc)){
+          firstBodyImg.remove();
+        }
+      }
+    }
+
+    document.getElementById('singleBody').innerHTML=cleaner.innerHTML+'<br/><a class="back-home" href="/">← Back to Home</a>';
+
+    // The supplied Adsterra tag is kept as a parser-loaded banner below the post title.
+  }
+
+  if(isPost){
+    document.body.classList.add('post-view');
+    var hero=document.querySelector('.hero'); if(hero)hero.style.display='none';
+    if(home)home.style.display='none'; if(searchView)searchView.style.display='none'; if(single)single.style.display='block';
+    var cb='FOX_SINGLE_POST'; window[cb]=renderSingle;
+    var s=document.createElement('script'); s.src='/feeds/posts/default?alt=json-in-script&max-results=50&callback='+cb; document.body.appendChild(s);
+    loadFeed('', 'relatedLatestRow', false); loadFeed('Movie', 'relatedMovieRow', false); loadFeed('Drama', 'relatedDramaRow', false); loadFeed('Netflix', 'relatedNetflixRow', true);
+  }else if(isSearch){
+    var hero=document.querySelector('.hero'); if(hero)hero.style.display='none';
+    if(home)home.style.display='none'; if(single)single.style.display='none'; if(searchView)searchView.style.display='block';
+    var q=new URLSearchParams(location.search).get('q')||''; loadSearch(q);
+  }else{
+    if(home)home.style.display='block'; if(single)single.style.display='none'; if(searchView)searchView.style.display='none';
+    loadFeed('', 'latestRow', false); loadFeed('Movie', 'movieRow', false); loadFeed('Drama', 'dramaRow', false); loadFeed('Netflix', 'netflixRow', true);
+  }
+})();
+
+// FOX Movie post-player controls.
+// Blogger inserts post HTML with innerHTML, so post-body scripts do not execute.
+// These delegated handlers support the FOX player IDs/classes used in post markup.
+document.addEventListener('click', function(event) {
+  var target = event.target;
+  if (!target || !target.closest) return;
+
+  var rootSelector = '#fox-player-final, #fox-player, #fox-movie';
+  var watch = target.closest(
+    '#fox-player-final .fox-watch, #fox-player .fox-watch, #fox-movie .fox-watch, ' +
+    '#fox-player-final .fox-play-btn, #fox-player .fox-play-btn, #fox-movie .fox-play-btn, ' +
+    '#fox-player-final #fox-play-btn, #fox-player #fox-play-btn, #fox-movie #fox-play-btn, ' +
+    '#fox-player-final .fox-watch-btn, #fox-player .fox-watch-btn, #fox-movie .fox-watch-btn, ' +
+    '#fox-player-final #fox-play-button, #fox-player #fox-play-button, #fox-movie #fox-play-button'
+  );
+
+  if (watch) {
+    event.preventDefault();
+    var playerRoot = watch.closest(rootSelector);
+    if (!playerRoot) return;
+
+    var buttons = playerRoot.querySelector('.fox-buttons, #fox-buttons');
+    var playerBox = playerRoot.querySelector(
+      '.fox-video, .fox-video-box, #fox-video-box'
+    );
+    var video = playerBox ? playerBox.querySelector('video') : playerRoot.querySelector('video');
+
+    if (playerBox) playerBox.style.setProperty('display', 'block', 'important');
+
+    if (!video) {
+      var msg = playerRoot.querySelector('.fox-error, #fox-video-error');
+      if (msg) msg.textContent = 'Video player not found. Check that the video element is inside the FOX player.';
+      return;
+    }
+
+    var playResult;
+    try {
+      playResult = video.play();
+    } catch (err) {
+      playResult = null;
+    }
+
+    if (playResult && typeof playResult.then === 'function') {
+      playResult.then(function() {
+        if (buttons) {
+          buttons.style.setProperty('display', 'none', 'important');
+          buttons.setAttribute('aria-hidden', 'true');
+        }
+        var infoPanel = playerRoot.querySelector('.fox-info-content, #fox-info');
+        if (infoPanel) infoPanel.style.display = 'none';
+      }).catch(function() {
+        if (buttons) {
+          buttons.style.removeProperty('display');
+          buttons.removeAttribute('aria-hidden');
+        }
+        var msg = playerRoot.querySelector('.fox-error, #fox-video-error');
+        if (msg) msg.textContent = 'Video could not start. Check the MP4 URL and try the native Play control.';
+      });
+    } else if (buttons) {
+      buttons.style.setProperty('display', 'none', 'important');
+      buttons.setAttribute('aria-hidden', 'true');
+    }
+    return;
+  }
+
+  var info = target.closest(
+    '#fox-player-final .fox-info-btn, #fox-player .fox-info-btn, #fox-movie .fox-info-btn, ' +
+    '#fox-player-final .fox-info, #fox-player .fox-info, #fox-movie .fox-info, ' +
+    '#fox-player-final #fox-info-button, #fox-player #fox-info-button, #fox-movie #fox-info-button'
+  );
+
+  var adButton = target.closest('#fox-player-final #fox-ad-btn, #fox-player #fox-ad-btn, #fox-movie #fox-ad-btn');
+  if (adButton) {
+    event.preventDefault();
+
+    // First click: open the sponsor destination in a new tab.
+    var sponsorUrl = 'https://auctionr.org/4/69791e3fbf438bb11f79c48a6f7ba21d';
+    if (/^https:\/\//i.test(sponsorUrl)) {
+      window.open(sponsorUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Reuse this same button as the movie-play button for the second click.
+    adButton.id = 'fox-play-btn';
+    adButton.textContent = 'PLAY MOVIE';
+    adButton.setAttribute('aria-label', 'Play movie');
+    adButton.classList.add('fox-play-btn');
+    return;
+  }
+
+  if (info) {
+    event.preventDefault();
+    var infoRoot = info.closest(rootSelector);
+    if (!infoRoot) return;
+    var panel = infoRoot.querySelector('.fox-info-content, #fox-info');
+    if (panel) {
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    }
+  }
+});
+//]]>
+</script>
+<script type='text/javascript'>
+//<![CDATA[
+(function () {
+  'use strict';
+
+  var SPONSOR_URL = 'https://auctionr.org/4/69791e3fbf438bb11f79c48a6f7ba21d';
+  var FIRST_AD_AFTER = 180; // first break after 3 minutes of actual playback
+  var NEXT_AD_AFTER = 300;  // later breaks every 5 minutes of actual playback
+  var BREAK_SECONDS = 10;
+  var SKIP_AFTER = 5;
+
+  function initFoxMidroll(video) {
+    if (!video || video.dataset.foxMidrollReady === '1') return;
+    var root = video.closest('#fox-player-final, #fox-player, #fox-movie');
+    if (!root) return;
+
+    video.dataset.foxMidrollReady = '1';
+    if (window.getComputedStyle(root).position === 'static') {
+      root.style.position = 'relative';
+    }
+
+    var elapsed = 0;
+    var intervalGoal = FIRST_AD_AFTER;
+    var playbackTimer = null;
+    var breakTimer = null;
+    var inBreak = false;
+
+    var overlay = document.createElement('div');
+    overlay.className = 'fox-midroll-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-live', 'polite');
+    overlay.style.cssText =
+      'display:none;position:absolute;inset:0;z-index:9999;' +
+      'background:rgba(0,0,0,.95);color:#fff;align-items:center;' +
+      'justify-content:center;text-align:center;padding:20px;' +
+      'box-sizing:border-box;border-radius:8px;';
+
+    overlay.innerHTML =
+      '<div style="max-width:520px;width:100%;font-family:Arial,sans-serif">' +
+        '<div style="font-size:12px;letter-spacing:2px;color:#ffcc66;font-weight:700;margin-bottom:12px">SPONSORED BREAK</div>' +
+        '<div style="font-size:25px;font-weight:800;margin-bottom:10px">Advertisement</div>' +
+        '<p style="font-size:14px;line-height:1.5;color:#ddd;margin:0 0 18px">Your movie will resume automatically after this break.</p>' +
+        '<div class="fox-midroll-count" style="font-size:34px;font-weight:800;margin:8px 0 18px">10</div>' +
+        '<a href="' + SPONSOR_URL + '" target="_blank" rel="noopener noreferrer" ' +
+          'style="display:inline-block;background:#e50914;color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:700;margin:0 6px 10px">VISIT SPONSOR</a>' +
+        '<button type="button" class="fox-midroll-skip" disabled ' +
+          'style="display:none;background:#087bdb;color:#fff;border:0;padding:12px 20px;border-radius:6px;font-weight:700;margin:0 6px 10px;cursor:pointer">SKIP AD</button>' +
+        '<div style="font-size:11px;color:#aaa;margin-top:6px">Sponsored link opens only if you choose to click it.</div>' +
+      '</div>';
+
+    root.appendChild(overlay);
+
+    // 160x600 side banners: shown only while the movie is actively playing.
+    var sideAds = [];
+    var sideAdsLoaded = false;
+
+    function ensureSideAds() {
+      if (sideAdsLoaded) return;
+      sideAdsLoaded = true;
+
+      var css = document.createElement('style');
+      css.textContent =
+        '.fox-side-ad{position:fixed;top:50%;transform:translateY(-50%);' +
+        'width:160px;height:600px;z-index:9000;display:none;overflow:hidden;' +
+        'background:#111;align-items:center;justify-content:center}' +
+        '.fox-side-ad-left{left:max(8px,calc(50% - 760px))}' +
+        '.fox-side-ad-right{right:max(8px,calc(50% - 760px))}' +
+        '@media(max-width:1279px){.fox-side-ad{display:none!important}}';
+      document.head.appendChild(css);
+
+      var left = document.createElement('div');
+      left.className = 'fox-side-ad fox-side-ad-left';
+      left.setAttribute('aria-label', 'Advertisement');
+      var right = document.createElement('div');
+      right.className = 'fox-side-ad fox-side-ad-right';
+      right.setAttribute('aria-label', 'Advertisement');
+      document.body.appendChild(left);
+      document.body.appendChild(right);
+      sideAds = [left, right];
+
+      // Run each Adsterra placement inside its own parser-loaded iframe.
+      // This gives every placement an independent atOptions global and avoids
+      // dynamically injecting the provider script into the parent document.
+      sideAds.forEach(function (slot) {
+        var frame = document.createElement('iframe');
+        frame.width = '160';
+        frame.height = '600';
+        frame.title = 'Advertisement';
+        frame.setAttribute('loading', 'eager');
+        frame.setAttribute('scrolling', 'no');
+        frame.setAttribute('frameborder', '0');
+        frame.style.cssText = 'display:block;width:160px;height:600px;border:0;overflow:hidden';
+        frame.srcdoc =
+          '<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;overflow:hidden">' +
+          '<script>var atOptions={key:"ddbc103b1e78188c75cf635d9e1b986e",format:"iframe",height:600,width:160,params:{}};<\/script>' +
+          '<script src="https://biomanos.org/22/ddbc103b1e78188c75cf635d9e1b986e"><\/script>' +
+          '</body></html>';
+        slot.appendChild(frame);
+      });
+    }
+
+    function showSideAds() {
+      ensureSideAds();
+      sideAds.forEach(function (slot) { slot.style.display = 'flex'; });
+    }
+
+    function hideSideAds() {
+      sideAds.forEach(function (slot) { slot.style.display = 'none'; });
+    }
+
+    var count = overlay.querySelector('.fox-midroll-count');
+    var skip = overlay.querySelector('.fox-midroll-skip');
+
+    function stopPlaybackTimer() {
+      if (playbackTimer) clearInterval(playbackTimer);
+      playbackTimer = null;
+    }
+
+    function finishBreak() {
+      if (breakTimer) clearInterval(breakTimer);
+      breakTimer = null;
+      inBreak = false;
+      overlay.style.display = 'none';
+      hideSideAds();
+      elapsed = 0;
+      intervalGoal = NEXT_AD_AFTER;
+      video.play().catch(function () {});
+    }
+
+    function startBreak() {
+      if (inBreak || video.ended) return;
+      inBreak = true;
+      stopPlaybackTimer();
+      hideSideAds();
+      video.pause();
+
+      overlay.style.display = 'flex';
+      skip.style.display = 'none';
+      skip.disabled = true;
+
+      var left = BREAK_SECONDS;
+      count.textContent = left;
+
+      if (breakTimer) clearInterval(breakTimer);
+      breakTimer = setInterval(function () {
+        left--;
+        count.textContent = Math.max(0, left);
+
+        if (left <= BREAK_SECONDS - SKIP_AFTER) {
+          skip.style.display = 'inline-block';
+          skip.disabled = false;
+        }
+
+        if (left <= 0) finishBreak();
+      }, 1000);
+    }
+
+    function startPlaybackTimer() {
+      stopPlaybackTimer();
+      if (video.paused || video.ended || inBreak) return;
+      showSideAds();
+
+      playbackTimer = setInterval(function () {
+        if (video.paused || video.ended || inBreak) return;
+        elapsed++;
+        if (elapsed >= intervalGoal) startBreak();
+      }, 1000);
+    }
+
+    skip.addEventListener('click', function () {
+      if (!skip.disabled && inBreak) finishBreak();
+    });
+
+    video.addEventListener('play', startPlaybackTimer);
+    video.addEventListener('pause', stopPlaybackTimer);
+    video.addEventListener('ended', function () {
+      stopPlaybackTimer();
+      if (breakTimer) clearInterval(breakTimer);
+      breakTimer = null;
+      overlay.style.display = 'none';
+      inBreak = false;
+      hideSideAds();
+    });
+  }
+
+  // Capture play events because Blogger may not execute scripts inside post HTML.
+  document.addEventListener('play', function (event) {
+    var video = event.target;
+    if (video && video.tagName === 'VIDEO' &&
+        video.closest('#fox-player-final, #fox-player, #fox-movie')) {
+      initFoxMidroll(video);
+    }
+  }, true);
+})();
+//]]>
+</script>
+
+<script type="text/javascript" src="https://www.blogger.com/static/v1/widgets/2569955319-widgets.js"></script>
+<script type='text/javascript'>
+window['__wavt'] = 'AOHn_-34uLqfs44m2rZuRJ2TR_G3:1798740870353';_WidgetManager._Init('//www.blogger.com/rearrange?blogID\x3d7537503320698715322','//foxmovie258.blogspot.com/','7537503320698715322');
+_WidgetManager._SetDataContext([{'name': 'blog', 'data': {'blogId': '7537503320698715322', 'title': 'FOX MOVIE', 'url': 'https://foxmovie258.blogspot.com/', 'canonicalUrl': 'https://foxmovie258.blogspot.com/', 'homepageUrl': 'https://foxmovie258.blogspot.com/', 'searchUrl': 'https://foxmovie258.blogspot.com/search', 'canonicalHomepageUrl': 'https://foxmovie258.blogspot.com/', 'blogspotFaviconUrl': 'https://foxmovie258.blogspot.com/favicon.ico', 'bloggerUrl': 'https://www.blogger.com', 'hasCustomDomain': false, 'httpsEnabled': true, 'enabledCommentProfileImages': true, 'gPlusViewType': 'FILTERED_POSTMOD', 'adultContent': false, 'analyticsAccountNumber': '', 'encoding': 'UTF-8', 'locale': 'en', 'localeUnderscoreDelimited': 'en', 'languageDirection': 'ltr', 'isPrivate': false, 'isMobile': false, 'isMobileRequest': false, 'mobileClass': '', 'isPrivateBlog': false, 'isDynamicViewsAvailable': true, 'feedLinks': '\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22FOX MOVIE - Atom\x22 href\x3d\x22https://foxmovie258.blogspot.com/feeds/posts/default\x22 /\x3e\n\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/rss+xml\x22 title\x3d\x22FOX MOVIE - RSS\x22 href\x3d\x22https://foxmovie258.blogspot.com/feeds/posts/default?alt\x3drss\x22 /\x3e\n\x3clink rel\x3d\x22service.post\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22FOX MOVIE - Atom\x22 href\x3d\x22https://www.blogger.com/feeds/7537503320698715322/posts/default\x22 /\x3e\n', 'meTag': '\x3clink rel\x3d\x22me\x22 href\x3d\x22https://www.blogger.com/profile/16700433877662446665\x22 /\x3e\n', 'adsenseHostId': 'ca-host-pub-1556223355139109', 'adsenseHasAds': false, 'adsenseAutoAds': false, 'boqCommentIframeForm': true, 'loginRedirectParam': '', 'view': '', 'dynamicViewsCommentsSrc': '//www.blogblog.com/dynamicviews/4224c15c4e7c9321/js/comments.js', 'dynamicViewsScriptSrc': '//www.blogblog.com/dynamicviews/6bfe1aef030c77de', 'plusOneApiSrc': 'https://apis.google.com/js/platform.js', 'disableGComments': true, 'interstitialAccepted': false, 'sharing': {'platforms': [{'name': 'Get link', 'key': 'link', 'shareMessage': 'Get link', 'target': ''}, {'name': 'Facebook', 'key': 'facebook', 'shareMessage': 'Share to Facebook', 'target': 'facebook'}, {'name': 'BlogThis!', 'key': 'blogThis', 'shareMessage': 'BlogThis!', 'target': 'blog'}, {'name': 'X', 'key': 'twitter', 'shareMessage': 'Share to X', 'target': 'twitter'}, {'name': 'Pinterest', 'key': 'pinterest', 'shareMessage': 'Share to Pinterest', 'target': 'pinterest'}, {'name': 'Email', 'key': 'email', 'shareMessage': 'Email', 'target': 'email'}], 'disableGooglePlus': true, 'googlePlusShareButtonWidth': 0, 'googlePlusBootstrap': '\x3cscript type\x3d\x22text/javascript\x22\x3ewindow.___gcfg \x3d {\x27lang\x27: \x27en\x27};\x3c/script\x3e'}, 'hasCustomJumpLinkMessage': false, 'jumpLinkMessage': 'Read more', 'pageType': 'index', 'pageName': '', 'pageTitle': 'FOX MOVIE'}}, {'name': 'features', 'data': {}}, {'name': 'messages', 'data': {'edit': 'Edit', 'linkCopiedToClipboard': 'Link copied to clipboard!', 'ok': 'Ok', 'postLink': 'Post Link'}}, {'name': 'template', 'data': {'name': 'custom', 'localizedName': 'Custom', 'isResponsive': true, 'isAlternateRendering': false, 'isCustom': true}}, {'name': 'view', 'data': {'classic': {'name': 'classic', 'url': '?view\x3dclassic'}, 'flipcard': {'name': 'flipcard', 'url': '?view\x3dflipcard'}, 'magazine': {'name': 'magazine', 'url': '?view\x3dmagazine'}, 'mosaic': {'name': 'mosaic', 'url': '?view\x3dmosaic'}, 'sidebar': {'name': 'sidebar', 'url': '?view\x3dsidebar'}, 'snapshot': {'name': 'snapshot', 'url': '?view\x3dsnapshot'}, 'timeslide': {'name': 'timeslide', 'url': '?view\x3dtimeslide'}, 'isMobile': false, 'title': 'FOX MOVIE', 'description': '', 'url': 'https://foxmovie258.blogspot.com/', 'type': 'feed', 'isSingleItem': false, 'isMultipleItems': true, 'isError': false, 'isPage': false, 'isPost': false, 'isHomepage': true, 'isArchive': false, 'isLabelSearch': false}}, {'name': 'widgets', 'data': []}]);
+</script>
+</body>
+</html>

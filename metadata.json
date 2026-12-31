@@ -1,0 +1,8 @@
+{
+  "name": "FOX Movie",
+  "description": "Watch movies, Bangla dramas, TV shows, and streaming series online in a fast, Vercel-ready cinema portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
