@@ -180,6 +180,77 @@
         }
       },
       "required": ["uid", "email", "role", "addedBy", "createdAt"]
+    },
+    "MovieStats": {
+      "title": "MovieStats",
+      "description": "Per-movie watch count analytics document incremented atomically when visitors watch a published movie.",
+      "type": "object",
+      "properties": {
+        "movieId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Document ID of the corresponding movie in /movies."
+        },
+        "views": {
+          "type": "integer",
+          "description": "Total watch count (starts at 1, incremented strictly by +1 by public viewers)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when first view was recorded (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the most recent view."
+        }
+      },
+      "required": ["movieId", "views", "createdAt", "updatedAt"]
+    },
+    "OnlineSession": {
+      "title": "OnlineSession",
+      "description": "Anonymous real-time visitor presence heartbeat used exclusively by the Admin Panel to display currently online visitors.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 52,
+          "pattern": "^vis_[a-zA-Z0-9_-]{12,48}$",
+          "description": "Random anonymous browser tab session identifier (no PII)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["online", "offline"],
+          "description": "Current session activity state."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Current sanitized application route path."
+        },
+        "watchingSlug": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[a-z0-9-]*$",
+          "description": "Optional slug of the movie currently being watched."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session started (immutable)."
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on each visitor heartbeat."
+        }
+      },
+      "required": ["sessionId", "status", "path", "watchingSlug", "createdAt", "lastSeen"]
     }
   },
   "firestore": {
@@ -190,6 +261,14 @@
     "/admins/{adminUid}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "RBAC admin allowlist collection readable only by the matching user or bootstrapped owner."
+    },
+    "/movieStats/{movieId}": {
+      "schema": { "$ref": "#/entities/MovieStats" },
+      "description": "Admin-readable movie view counts; public visitors may only initialize count to 1 for published movies or increment by +1."
+    },
+    "/presence/{sessionId}": {
+      "schema": { "$ref": "#/entities/OnlineSession" },
+      "description": "Admin-readable anonymous live visitor presence heartbeats; contains no PII."
     }
   }
 }

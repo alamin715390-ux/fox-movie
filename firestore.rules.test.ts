@@ -1,6 +1,7 @@
 /**
  * Security Rules Specification & Verification Matrix for FOX Movie.
- * Verifies all 12 Dirty Dozen payloads against firestore.rules constraints.
+ * Verifies all 12 Dirty Dozen payloads against firestore.rules constraints,
+ * including /movies, /admins, /movieStats, and /presence collections.
  */
 
 export interface SecurityTestCase {
@@ -95,20 +96,20 @@ export const DIRTY_DOZEN_CASES: SecurityTestCase[] = [
   },
   {
     id: 10,
-    name: 'Oversized synopsis string (>2000 chars) is rejected',
-    collection: '/movies/fox-01',
+    name: 'Public visitor cannot inflate movie views beyond +1 or create orphan stats',
+    collection: '/movieStats/mv-nonexistent',
     operation: 'update',
-    auth: { uid: 'admin-uid', email: 'alamin715390@gmail.com', email_verified: true },
-    payload: { synopsis: 'x'.repeat(2500) },
+    auth: null,
+    payload: { views: 999999 },
     expected: 'PERMISSION_DENIED',
   },
   {
     id: 11,
-    name: 'Unbounded tags array (>10 elements) is rejected',
-    collection: '/movies/fox-01',
-    operation: 'update',
-    auth: { uid: 'admin-uid', email: 'alamin715390@gmail.com', email_verified: true },
-    payload: { tags: Array.from({ length: 15 }, (_, i) => `tag-${i}`) },
+    name: 'Unauthenticated visitor cannot list /presence or inject PII fields',
+    collection: '/presence/vis_abcdef123456',
+    operation: 'list',
+    auth: null,
+    payload: { email: 'leak@example.com' },
     expected: 'PERMISSION_DENIED',
   },
   {

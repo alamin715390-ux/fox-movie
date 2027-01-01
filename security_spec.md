@@ -5,8 +5,10 @@
 2. **Public Catalog Scoping**: Unauthenticated and non-admin visitors may ONLY `get` or `list` documents in `/movies/{movieId}` where `resource.data.status == 'published'`. Draft documents are strictly hidden from public queries.
 3. **Verified Admin Writes Only**: Only verified admins (`request.auth != null && request.auth.token.email_verified == true` and either matching bootstrapped owner email `alamin715390@gmail.com` or an existing `/admins/{uid}` document) may create, update, or delete `/movies/{movieId}`.
 4. **Immutable Audit Fields**: `authorId` and `createdAt` on `/movies/{movieId}` must match `request.auth.uid` and `request.time` on creation and can never change during updates. `updatedAt` must always equal `request.time`.
-5. **Strict Key & Size Enforcement**: Every create enforces `hasAll` + `hasOnly`, every update enforces `affectedKeys().hasOnly(...)` wrapped by `isValidMovie(incoming())`, every string enforces `.size()`, and arrays are bounded (`tags.size() <= 10`, `cast.size() <= 15`).
+5. **Strict Key & Size Enforcement**: Every create enforces `hasAll` + `hasOnly`, every update enforces `affectedKeys().hasOnly(...)` wrapped by `isValid[Entity](incoming())`, every string enforces `.size()`, and arrays are bounded (`tags.size() <= 10`, `cast.size() <= 15`).
 6. **PII Isolation**: `/admins/{adminUid}` contains admin emails and is readable only by the matching `adminUid` or the bootstrapped owner, never via blanket `isSignedIn()` reads.
+7. **Atomic View Counters (`/movieStats/{movieId}`)**: Readable only by verified admins. Public visitors may only create a counter with `views == 1` for an existing published movie in `/movies/{movieId}` or increment `views` by strictly `+1` (`incoming().views == existing().views + 1`) with server timestamps. Deletes are admin-only.
+8. **Zero-PII Live Presence (`/presence/{sessionId}`)**: Readable and deletable strictly by verified admins. Anonymous visitor heartbeats must match `^vis_[a-zA-Z0-9_-]{12,48}$`, enforce strict key/size/enum validation, immutable `sessionId` and `createdAt`, and server-enforced `lastSeen == request.time`.
 
 ## 2. The "Dirty Dozen" Adversarial Payloads (All Must Return PERMISSION_DENIED)
 1. **Unauthenticated Movie Create**: Anonymous visitor tries `create` on `/movies/hack1` -> DENIED.
@@ -18,6 +20,6 @@
 7. **Author Spoofing**: Admin creates `/movies/spoof-author` with `authorId: "someone-else"` -> DENIED (`authorId == request.auth.uid`).
 8. **Timestamp Forgery**: Admin creates `/movies/fake-time` with client-supplied past `createdAt` instead of `request.time` -> DENIED.
 9. **Immutable Field Tampering**: Admin updates `/movies/fox-01` attempting to alter `createdAt` or `authorId` -> DENIED (`affectedKeys().hasOnly(...)` + immutability check).
-10. **Value / Type Poisoning on Update**: Admin updates `year` to `"2026"` (string) or `synopsis` to a 5,000-character string -> DENIED (`isValidMovie`).
-11. **Unbounded Array Attack**: Admin sends `tags` with 25 items or `cast` with 30 items -> DENIED (`size() <= 10` / `size() <= 15`).
+10. **View Counter Inflation / Orphan Creation**: Visitor tries to create `/movieStats/nonexistent` or update `/movieStats/mv1` setting `views: 999999` instead of `+1` -> DENIED (`exists` + `views == existing().views + 1`).
+11. **Presence Scraping / PII Injection**: Unauthenticated user tries `list` on `/presence` or writes an extra `email` / `ip` field into `/presence/vis_123456789012` -> DENIED (`isAdmin()` on reads, `hasOnly` on writes).
 12. **PII / Privilege Escalation on `/admins`**: Regular user tries to `create` `/admins/{theirUid}` to promote themselves or `get` another admin's record -> DENIED.

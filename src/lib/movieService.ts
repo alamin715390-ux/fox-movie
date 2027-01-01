@@ -17,6 +17,7 @@ import {
 import { DEFAULT_MOVIES } from '../data/movies';
 import type { MovieCategory, MovieItem, MovieStatus, PosterArtTheme } from '../types/movie';
 import { createSafeDocId, createSlug } from '../utils/video';
+import { deleteMovieStatsAdmin } from './analyticsService';
 import { BOOTSTRAPPED_ADMIN_EMAIL, OperationType, db, handleFirestoreError } from './firebase';
 
 const MOVIES_COLLECTION = 'movies';
@@ -247,6 +248,7 @@ export async function deleteMovieInFirestore(movieId: string): Promise<void> {
   const path = `${MOVIES_COLLECTION}/${movieId}`;
   try {
     await deleteDoc(doc(db, MOVIES_COLLECTION, movieId));
+    await deleteMovieStatsAdmin(movieId);
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, path);
   }

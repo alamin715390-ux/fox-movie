@@ -28,6 +28,10 @@ service cloud.firestore {
       return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    function isValidSessionId(id) {
+      return id is string && id.size() >= 16 && id.size() <= 52 && id.matches('^vis_[a-zA-Z0-9_\\-]{12,48}$');
+    }
+
     function isBootstrappedAdmin() {
       return isVerifiedUser() && request.auth.token.email == 'alamin715390@gmail.com';
     }
@@ -98,6 +102,28 @@ service cloud.firestore {
         && data.createdAt == request.time;
     }
 
+    function isValidMovieStats(data, movieId) {
+      return data.keys().hasAll(['movieId', 'views', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['movieId', 'views', 'createdAt', 'updatedAt'])
+        && data.movieId == movieId
+        && isValidId(data.movieId)
+        && data.views is int && data.views >= 1 && data.views <= 1000000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOnlineSession(data, sessionId) {
+      return data.keys().hasAll(['sessionId', 'status', 'path', 'watchingSlug', 'createdAt', 'lastSeen'])
+        && data.keys().hasOnly(['sessionId', 'status', 'path', 'watchingSlug', 'createdAt', 'lastSeen'])
+        && data.sessionId == sessionId
+        && isValidSessionId(data.sessionId)
+        && data.status in ['online', 'offline']
+        && isValidString(data.path, 1, 160) && data.path.matches('^/.*$')
+        && isValidString(data.watchingSlug, 0, 120) && data.watchingSlug.matches('^[a-z0-9-]*$')
+        && data.createdAt is timestamp
+        && data.lastSeen is timestamp;
+    }
+
     // 4. Movies Collection (Public Read for Published Only, Admin-Only Writes)
     match /movies/{movieId} {
       allow get: if isValidId(movieId) && (
@@ -149,6 +175,62 @@ service cloud.firestore {
 
       allow delete: if isBootstrappedAdmin()
         && isValidId(adminUid);
+    }
+
+    // 6. Movie View Analytics Collection (Admin-Only Read, Strictly Atomic +1 Public Increment)
+    match /movieStats/{movieId} {
+      allow get: if isValidId(movieId) && isAdmin();
+
+      allow list: if isAdmin();
+
+      allow create: if isValidId(movieId)
+        && isValidMovieStats(incoming(), movieId)
+        && incoming().views == 1
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/movies/$(movieId))
+        && get(/databases/$(database)/documents/movies/$(movieId)).data.status == 'published';
+
+      allow update: if isValidId(movieId)
+        && isValidMovieStats(incoming(), movieId)
+        && incoming().movieId == existing().movieId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['views', 'updatedAt'])
+        && (
+          incoming().views == existing().views + 1 ||
+          isAdmin()
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(movieId)
+        && isAdmin();
+    }
+
+    // 7. Live Online Visitor Presence (Zero-PII Heartbeats, Admin-Only Read & Delete)
+    match /presence/{sessionId} {
+      allow get: if isValidSessionId(sessionId) && isAdmin();
+
+      allow list: if isAdmin();
+
+      allow create: if isValidSessionId(sessionId)
+        && isValidOnlineSession(incoming(), sessionId)
+        && incoming().status == 'online'
+        && incoming().createdAt == request.time
+        && incoming().lastSeen == request.time;
+
+      allow update: if isValidSessionId(sessionId)
+        && isValidOnlineSession(incoming(), sessionId)
+        && incoming().sessionId == existing().sessionId
+        && incoming().createdAt == existing().createdAt
+        && incoming().lastSeen == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'path', 'watchingSlug', 'lastSeen'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidSessionId(sessionId)
+        && isAdmin();
     }
   }
 }

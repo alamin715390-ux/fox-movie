@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { signInWithPopup, signOut, type User } from 'firebase/auth';
 import {
   ArrowLeft,
+  ArrowUpDown,
+  BarChart3,
   Check,
   Database,
   ExternalLink,
@@ -15,7 +17,14 @@ import {
   ShieldAlert,
   Trash2,
   Upload,
+  Users,
 } from 'lucide-react';
+import {
+  ONLINE_WINDOW_MS,
+  subscribeMovieStatsAdmin,
+  subscribeOnlinePresenceAdmin,
+  type OnlineSessionRecord,
+} from '../lib/analyticsService';
 import { BOOTSTRAPPED_ADMIN_EMAIL, auth, googleProvider } from '../lib/firebase';
 import {
   createMovieInFirestore,
@@ -173,8 +182,14 @@ export function AdminPage({
 
   // List controls
   const [listFilter, setListFilter] = useState<'All' | MovieCategory>('All');
+  const [listSort, setListSort] = useState<'newest' | 'views'>('newest');
   const [listQuery, setListQuery] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  // Live analytics state (Admin-only)
+  const [viewsByMovieId, setViewsByMovieId] = useState<Record<string, number>>({});
+  const [presenceSessions, setPresenceSessions] = useState<OnlineSessionRecord[]>([]);
+  const [nowTick, setNowTick] = useState<number>(() => Date.now());
 
   // Blogger importer
   const [showImporter, setShowImporter] = useState(false);
@@ -190,7 +205,7 @@ export function AdminPage({
     }
 
     setLoadingMovies(true);
-    const unsub = subscribeAllMoviesAdmin(
+    const unsubMovies = subscribeAllMoviesAdmin(
       (list) => {
         const sorted = [...list].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
         setAdminMovies(sorted);
@@ -201,14 +216,65 @@ export function AdminPage({
         setLoadingMovies(false);
       },
     );
-    return unsub;
+
+    const unsubStats = subscribeMovieStatsAdmin(
+      (viewMap) => {
+        setViewsByMovieId(viewMap);
+      },
+      (err) => {
+        console.error('Movie stats subscription error:', err);
+      },
+    );
+
+    const unsubPresence = subscribeOnlinePresenceAdmin(
+      (sessions) => {
+        setPresenceSessions(sessions);
+        setNowTick(Date.now());
+      },
+      (err) => {
+        console.error('Online presence subscription error:', err);
+      },
+    );
+
+    const clockId = window.setInterval(() => {
+      setNowTick(Date.now());
+    }, 15_000);
+
+    return () => {
+      unsubMovies();
+      unsubStats();
+      unsubPresence();
+      window.clearInterval(clockId);
+    };
   }, [authReady, uid, isAdmin]);
 
   const resolvedVideo = useMemo(() => resolveVideoSource(videoUrl), [videoUrl]);
 
+  const activeSessions = useMemo(() => {
+    return presenceSessions.filter(
+      (session) =>
+        session.status === 'online' && nowTick - session.lastSeenMs <= ONLINE_WINDOW_MS,
+    );
+  }, [presenceSessions, nowTick]);
+
+  const watchingBySlug = useMemo(() => {
+    const map: Record<string, number> = {};
+    activeSessions.forEach((session) => {
+      if (session.watchingSlug) {
+        map[session.watchingSlug] = (map[session.watchingSlug] || 0) + 1;
+      }
+    });
+    return map;
+  }, [activeSessions]);
+
+  const watchingNowTotal = useMemo(
+    () => activeSessions.filter((s) => Boolean(s.watchingSlug)).length,
+    [activeSessions],
+  );
+
   const filteredMovies = useMemo(() => {
     const q = listQuery.trim().toLowerCase();
-    return adminMovies.filter((m) => {
+    const list = adminMovies.filter((m) => {
       if (listFilter !== 'All' && m.category !== listFilter) return false;
       if (!q) return true;
       return (
@@ -217,16 +283,30 @@ export function AdminPage({
         m.category.toLowerCase().includes(q)
       );
     });
-  }, [adminMovies, listFilter, listQuery]);
+
+    if (listSort === 'views') {
+      return [...list].sort(
+        (a, b) => (viewsByMovieId[b.id] || 0) - (viewsByMovieId[a.id] || 0),
+      );
+    }
+
+    return list;
+  }, [adminMovies, listFilter, listQuery, listSort, viewsByMovieId]);
 
   const stats = useMemo(() => {
+    const totalViews = adminMovies.reduce(
+      (sum, movie) => sum + (viewsByMovieId[movie.id] || 0),
+      0,
+    );
     return {
+      onlineNow: activeSessions.length,
+      totalViews,
       total: adminMovies.length,
       movies: adminMovies.filter((m) => m.category === 'Movie').length,
       drama: adminMovies.filter((m) => m.category === 'Drama').length,
       netflix: adminMovies.filter((m) => m.category === 'Netflix').length,
     };
-  }, [adminMovies]);
+  }, [adminMovies, viewsByMovieId, activeSessions]);
 
   const resetForm = () => {
     setEditingId(null);
@@ -533,10 +613,38 @@ export function AdminPage({
         </div>
       </div>
 
-      {/* 4-Column KPI Strip */}
-      <div className="mb-8 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+      {/* Live Analytics & Catalog KPI Strip */}
+      <div className="mb-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="rounded-lg border border-emerald-500/25 bg-[#121715] px-4 py-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-emerald-300">Online Now</p>
+            <Users className="h-4 w-4 text-emerald-400" />
+          </div>
+          <p className="font-display mt-1 text-2xl font-extrabold text-white tabular-nums">
+            {stats.onlineNow.toLocaleString()}
+          </p>
+          <p className="mt-0.5 text-[11px] font-medium text-emerald-400/85 tabular-nums">
+            {watchingNowTotal > 0
+              ? `${watchingNowTotal} watching movies`
+              : 'Live active visitors'}
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-[#e50914]/30 bg-[#171214] px-4 py-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-neutral-300">Total Movie Views</p>
+            <BarChart3 className="h-4 w-4 text-[#e50914]" />
+          </div>
+          <p className="font-display mt-1 text-2xl font-extrabold text-white tabular-nums">
+            {stats.totalViews.toLocaleString()}
+          </p>
+          <p className="mt-0.5 text-[11px] font-medium text-neutral-400">
+            All-time watches
+          </p>
+        </div>
+
         {[
-          { label: 'Published & Drafts', value: stats.total },
+          { label: 'Total Titles', value: stats.total },
           { label: 'Movies', value: stats.movies },
           { label: 'Drama / নাটক', value: stats.drama },
           { label: 'Netflix Series', value: stats.netflix },
@@ -547,7 +655,7 @@ export function AdminPage({
           >
             <p className="text-xs font-medium text-neutral-400">{stat.label}</p>
             <p className="font-display mt-1 text-2xl font-extrabold text-white tabular-nums">
-              {stat.value}
+              {stat.value.toLocaleString()}
             </p>
           </div>
         ))}
@@ -958,26 +1066,39 @@ export function AdminPage({
 
         {/* Right: Live Published Catalog Manager */}
         <div className="flex flex-col rounded-xl border border-white/12 bg-[#121417] p-5 sm:p-6 lg:col-span-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
             <h2 className="font-display text-lg font-extrabold text-white tabular-nums">
               Database Catalog ({filteredMovies.length})
             </h2>
 
-            <div className="flex items-center gap-1 rounded-lg bg-[#0b0d11] p-1">
-              {(['All', 'Movie', 'Drama', 'Netflix'] as const).map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setListFilter(cat)}
-                  className={`cursor-pointer rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
-                    listFilter === cat
-                      ? 'bg-[#e50914] text-white'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setListSort((prev) => (prev === 'newest' ? 'views' : 'newest'))
+                }
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-white/12 bg-[#0b0d11] px-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
+              >
+                <ArrowUpDown className="h-3.5 w-3.5" />
+                <span>{listSort === 'views' ? 'Most Viewed' : 'Newest'}</span>
+              </button>
+
+              <div className="flex items-center gap-1 rounded-lg bg-[#0b0d11] p-1">
+                {(['All', 'Movie', 'Drama', 'Netflix'] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setListFilter(cat)}
+                    className={`cursor-pointer rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
+                      listFilter === cat
+                        ? 'bg-[#e50914] text-white'
+                        : 'text-neutral-400 hover:text-white'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -1007,6 +1128,8 @@ export function AdminPage({
             <div className="max-h-[680px] divide-y divide-white/10 overflow-y-auto pr-1">
               {filteredMovies.map((item) => {
                 const sourceInfo = resolveVideoSource(item.videoUrl);
+                const viewCount = viewsByMovieId[item.id] || 0;
+                const liveWatching = watchingBySlug[item.slug] || 0;
                 return (
                   <div
                     key={item.id}
@@ -1034,6 +1157,20 @@ export function AdminPage({
                         >
                           {item.status === 'draft' ? 'Draft' : 'Published'}
                         </span>
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs tabular-nums">
+                        <span className="inline-flex items-center gap-1 font-semibold text-neutral-200">
+                          <Eye className="h-3.5 w-3.5 text-[#e50914]" />
+                          <span>
+                            {viewCount.toLocaleString()}{' '}
+                            {viewCount === 1 ? 'view' : 'views'}
+                          </span>
+                        </span>
+                        {liveWatching > 0 && (
+                          <span className="font-semibold text-emerald-400">
+                            · {liveWatching} watching now
+                          </span>
+                        )}
                       </div>
                     </div>
 

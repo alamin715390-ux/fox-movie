@@ -8,6 +8,12 @@ import { Navbar } from './components/Navbar';
 import { WatchPage } from './components/WatchPage';
 import { DEFAULT_MOVIES } from './data/movies';
 import { auth } from './lib/firebase';
+import {
+  HEARTBEAT_INTERVAL_MS,
+  getOrCreateVisitorSessionId,
+  recordMovieView,
+  upsertVisitorPresence,
+} from './lib/analyticsService';
 import { checkIsAdmin, subscribePublishedMovies } from './lib/movieService';
 import type { AppRoute, MovieCategory, MovieItem } from './types/movie';
 
@@ -149,6 +155,51 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  // Track anonymous live visitor presence for the Admin Panel online counter
+  const currentPath = routeToPath(route);
+  const currentWatchingSlug = route.view === 'watch' ? route.slug : '';
+
+  useEffect(() => {
+    const sessionId = getOrCreateVisitorSessionId();
+    const sendOnline = () => {
+      if (document.visibilityState === 'hidden') return;
+      void upsertVisitorPresence({
+        sessionId,
+        status: 'online',
+        path: currentPath,
+        watchingSlug: currentWatchingSlug,
+      });
+    };
+
+    const initialTimer = window.setTimeout(sendOnline, 400);
+    const intervalId = window.setInterval(sendOnline, HEARTBEAT_INTERVAL_MS);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        sendOnline();
+      }
+    };
+
+    const handlePageHide = () => {
+      void upsertVisitorPresence({
+        sessionId,
+        status: 'offline',
+        path: currentPath,
+        watchingSlug: currentWatchingSlug,
+      });
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
+    };
+  }, [currentPath, currentWatchingSlug]);
+
   const navigate = (nextRoute: AppRoute) => {
     const nextPath = routeToPath(nextRoute);
     if (window.location.pathname + window.location.search !== nextPath) {
@@ -208,6 +259,17 @@ export default function App() {
     if (route.view !== 'watch') return null;
     return movies.find((m) => m.slug === route.slug) || movies[0] || null;
   }, [movies, route]);
+
+  const isActiveWatchCloudMovie = useMemo(() => {
+    if (!activeWatchMovie || !cloudMovies) return false;
+    return cloudMovies.some((m) => m.id === activeWatchMovie.id);
+  }, [activeWatchMovie, cloudMovies]);
+
+  // Increment per-movie view counter once per visitor session when viewing a published movie
+  useEffect(() => {
+    if (route.view !== 'watch' || !activeWatchMovie || !isActiveWatchCloudMovie) return;
+    void recordMovieView(activeWatchMovie.id);
+  }, [route.view, activeWatchMovie, isActiveWatchCloudMovie]);
 
   const searchResults = useMemo(() => {
     if (route.view !== 'search') return [];
