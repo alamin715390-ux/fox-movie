@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Bookmark,
   BookmarkCheck,
   Check,
   Info,
+  Maximize2,
   Play,
   Share2,
 } from 'lucide-react';
@@ -34,6 +35,7 @@ export function WatchPage({
   const [showDetails, setShowDetails] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const playerContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setIsPlaying(false);
@@ -41,6 +43,16 @@ export function WatchPage({
     setVideoError(false);
     setCopiedLink(false);
   }, [movie.id]);
+
+  const handleToggleFullscreen = () => {
+    const el = playerContainerRef.current;
+    if (!el) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {});
+    } else {
+      void el.requestFullscreen?.().catch(() => {});
+    }
+  };
 
   const resolvedVideo = resolveVideoSource(movie.videoUrl);
   const ctaText = movie.ctaLabel?.trim() || 'Watch Latest Movie';
@@ -105,7 +117,10 @@ export function WatchPage({
         {/* Full-Width Cover Poster OR Active Video Player */}
         <div className="w-full bg-black">
           {isPlaying ? (
-            <div className="relative aspect-video w-full bg-black">
+            <div
+              ref={playerContainerRef}
+              className="relative aspect-video w-full overflow-hidden bg-black"
+            >
               {resolvedVideo.kind === 'mp4' && !videoError && (
                 <video
                   key={resolvedVideo.src}
@@ -133,6 +148,18 @@ export function WatchPage({
                   allowFullScreen
                   referrerPolicy="strict-origin-when-cross-origin"
                   className="h-full w-full border-0 bg-black"
+                />
+              )}
+
+              {/* Cover and block Google Drive's top-right pop-out icon */}
+              {resolvedVideo.kind === 'gdrive' && (
+                <div
+                  aria-hidden="true"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }}
+                  className="pointer-events-auto absolute top-0 right-0 z-20 h-[66px] w-[82px] bg-black select-none sm:h-[74px] sm:w-[92px]"
                 />
               )}
 
@@ -188,6 +215,19 @@ export function WatchPage({
             ) : (
               <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium text-neutral-400">
                 <span>Now Playing via {resolvedVideo.label}</span>
+                {resolvedVideo.kind === 'gdrive' && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <button
+                      type="button"
+                      onClick={handleToggleFullscreen}
+                      className="inline-flex cursor-pointer items-center gap-1 font-semibold text-neutral-200 hover:text-[#e50914]"
+                    >
+                      <Maximize2 className="h-3.5 w-3.5" />
+                      <span>Fullscreen</span>
+                    </button>
+                  </>
+                )}
                 <span aria-hidden="true">·</span>
                 <button
                   type="button"

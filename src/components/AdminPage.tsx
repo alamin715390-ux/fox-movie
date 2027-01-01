@@ -743,7 +743,7 @@ export function AdminPage({
               </div>
 
               {showPreviewPlayer && resolvedVideo.kind !== 'none' && (
-                <div className="mt-3 aspect-video w-full overflow-hidden rounded-lg border border-white/15 bg-black">
+                <div className="relative mt-3 aspect-video w-full overflow-hidden rounded-lg border border-white/15 bg-black">
                   {resolvedVideo.kind === 'mp4' ? (
                     <video controls playsInline className="h-full w-full bg-black">
                       <source src={resolvedVideo.src} type="video/mp4" />
@@ -755,6 +755,16 @@ export function AdminPage({
                       allow="autoplay; fullscreen; picture-in-picture"
                       allowFullScreen
                       className="h-full w-full border-0"
+                    />
+                  )}
+                  {resolvedVideo.kind === 'gdrive' && (
+                    <div
+                      aria-hidden="true"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                      }}
+                      className="pointer-events-auto absolute top-0 right-0 z-20 h-[66px] w-[82px] bg-black select-none sm:h-[74px] sm:w-[92px]"
                     />
                   )}
                 </div>
