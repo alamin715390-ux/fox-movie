@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Bookmark,
   BookmarkCheck,
   Check,
   Info,
-  Maximize2,
-  Minimize2,
   Play,
-  RotateCw,
   Share2,
 } from 'lucide-react';
 import type { AppRoute, MovieItem } from '../types/movie';
@@ -37,86 +34,13 @@ export function WatchPage({
   const [showDetails, setShowDetails] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [isRotated, setIsRotated] = useState(false);
-  const playerContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setIsPlaying(false);
     setShowDetails(false);
     setVideoError(false);
     setCopiedLink(false);
-    setIsFullscreen(false);
-    setIsRotated(false);
   }, [movie.id]);
-
-  useEffect(() => {
-    const onFsChange = () => {
-      if (!document.fullscreenElement && isFullscreen) {
-        // Keep CSS fullscreen only if native wasn't entered; when native exits, sync cleanly
-        setIsFullscreen(false);
-        setIsRotated(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isFullscreen) {
-        setIsFullscreen(false);
-        setIsRotated(false);
-      }
-    };
-    document.addEventListener('fullscreenchange', onFsChange);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('fullscreenchange', onFsChange);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isFullscreen]);
-
-  useEffect(() => {
-    if (isFullscreen) {
-      const prev = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = prev;
-      };
-    }
-  }, [isFullscreen]);
-
-  const handleEnterFullscreen = () => {
-    setIsFullscreen(true);
-    const el = playerContainerRef.current as
-      | (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void })
-      | null;
-    if (el) {
-      const req = el.requestFullscreen?.() ?? el.webkitRequestFullscreen?.();
-      if (req && typeof (req as Promise<void>).catch === 'function') {
-        (req as Promise<void>).catch(() => {
-          // CSS full-viewport fullscreen remains active on iOS / restricted mobile browsers
-        });
-      }
-    }
-    try {
-      const orientation = screen.orientation as ScreenOrientation & {
-        lock?: (type: string) => Promise<void>;
-      };
-      void orientation?.lock?.('landscape')?.catch(() => {});
-    } catch {
-      // Orientation lock not supported on this browser
-    }
-  };
-
-  const handleExitFullscreen = () => {
-    setIsFullscreen(false);
-    setIsRotated(false);
-    if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => {});
-    }
-    try {
-      screen.orientation?.unlock?.();
-    } catch {
-      // Ignore unlock errors
-    }
-  };
 
   const resolvedVideo = resolveVideoSource(movie.videoUrl);
   const ctaText = movie.ctaLabel?.trim() || 'Watch Latest Movie';
@@ -181,107 +105,69 @@ export function WatchPage({
         {/* Full-Width Cover Poster OR Active Video Player */}
         <div className="w-full bg-black">
           {isPlaying ? (
-            <div
-              ref={playerContainerRef}
-              className={
-                isFullscreen
-                  ? 'fixed inset-0 z-[100] flex h-[100dvh] w-[100vw] items-center justify-center overflow-hidden bg-black'
-                  : 'relative aspect-video min-h-[240px] w-full overflow-hidden bg-black sm:min-h-0'
-              }
-            >
-              {/* Floating Exit & Rotate Controls during Fullscreen */}
-              {isFullscreen && (
-                <div className="absolute top-3 left-3 z-30 flex items-center gap-2">
+            <div className="relative aspect-video min-h-[240px] w-full overflow-hidden bg-black sm:min-h-0">
+              {resolvedVideo.kind === 'mp4' && !videoError && (
+                <video
+                  key={resolvedVideo.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  controlsList="nodownload"
+                  poster={movie.backdropUrl || movie.posterUrl}
+                  onError={() => setVideoError(true)}
+                  className="h-full w-full bg-black object-contain"
+                >
+                  <source src={resolvedVideo.src} type="video/mp4" />
+                  Your browser does not support HTML5 video playback.
+                </video>
+              )}
+
+              {(resolvedVideo.kind === 'gdrive' ||
+                resolvedVideo.kind === 'youtube' ||
+                resolvedVideo.kind === 'embed') && (
+                <iframe
+                  key={resolvedVideo.src}
+                  src={resolvedVideo.src}
+                  title={movie.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="h-full w-full border-0 bg-black"
+                />
+              )}
+
+              {/* Tight corner shield that covers ONLY Google Drive's top-right pop-out icon without clipping video on mobile */}
+              {resolvedVideo.kind === 'gdrive' && (
+                <div
+                  aria-hidden="true"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }}
+                  className="pointer-events-auto absolute top-0 right-0 z-20 h-[44px] w-[52px] bg-black select-none sm:h-[54px] sm:w-[64px]"
+                />
+              )}
+
+              {(resolvedVideo.kind === 'none' || videoError) && (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
+                  <p className="text-base font-bold text-white">
+                    Video link could not be played
+                  </p>
+                  <p className="max-w-md text-sm text-neutral-400">
+                    Make sure the Google Drive file is shared with &ldquo;Anyone with the link&rdquo;, or verify the YouTube / MP4 link in Admin Panel.
+                  </p>
                   <button
                     type="button"
-                    onClick={handleExitFullscreen}
-                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-black/80 px-3.5 text-xs font-bold text-white backdrop-blur-md hover:bg-[#e50914]"
+                    onClick={() => {
+                      setVideoError(false);
+                      setIsPlaying(false);
+                    }}
+                    className="mt-1 cursor-pointer rounded-md bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20"
                   >
-                    <Minimize2 className="h-3.5 w-3.5" />
-                    <span>Exit Fullscreen</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsRotated((prev) => !prev)}
-                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-black/80 px-3.5 text-xs font-bold text-white backdrop-blur-md hover:bg-[#e50914] md:hidden"
-                  >
-                    <RotateCw className="h-3.5 w-3.5" />
-                    <span>{isRotated ? 'Portrait' : 'Rotate'}</span>
+                    Back to Poster
                   </button>
                 </div>
               )}
-
-              {/* Inner Video Stage (supports 90deg landscape rotation on portrait phones) */}
-              <div
-                className={
-                  isFullscreen && isRotated
-                    ? 'relative h-[100vw] w-[100dvh] shrink-0 rotate-90 bg-black'
-                    : 'relative h-full w-full bg-black'
-                }
-              >
-                {resolvedVideo.kind === 'mp4' && !videoError && (
-                  <video
-                    key={resolvedVideo.src}
-                    controls
-                    autoPlay
-                    playsInline
-                    controlsList="nodownload"
-                    poster={movie.backdropUrl || movie.posterUrl}
-                    onError={() => setVideoError(true)}
-                    className="h-full w-full bg-black object-contain"
-                  >
-                    <source src={resolvedVideo.src} type="video/mp4" />
-                    Your browser does not support HTML5 video playback.
-                  </video>
-                )}
-
-                {(resolvedVideo.kind === 'gdrive' ||
-                  resolvedVideo.kind === 'youtube' ||
-                  resolvedVideo.kind === 'embed') && (
-                  <iframe
-                    key={resolvedVideo.src}
-                    src={resolvedVideo.src}
-                    title={movie.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    className="h-full w-full border-0 bg-black"
-                  />
-                )}
-
-                {/* Tight corner shield that covers ONLY Google Drive's top-right pop-out icon without clipping video on mobile */}
-                {resolvedVideo.kind === 'gdrive' && (
-                  <div
-                    aria-hidden="true"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                    }}
-                    className="pointer-events-auto absolute top-0 right-0 z-20 h-[44px] w-[52px] bg-black select-none sm:h-[54px] sm:w-[64px]"
-                  />
-                )}
-
-                {(resolvedVideo.kind === 'none' || videoError) && (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
-                    <p className="text-base font-bold text-white">
-                      Video link could not be played
-                    </p>
-                    <p className="max-w-md text-sm text-neutral-400">
-                      Make sure the Google Drive file is shared with &ldquo;Anyone with the link&rdquo;, or verify the YouTube / MP4 link in Admin Panel.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setVideoError(false);
-                        setIsPlaying(false);
-                      }}
-                      className="mt-1 cursor-pointer rounded-md bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20"
-                    >
-                      Back to Poster
-                    </button>
-                  </div>
-                )}
-              </div>
             </div>
           ) : (
             <button
@@ -313,14 +199,6 @@ export function WatchPage({
               </button>
             ) : (
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleEnterFullscreen}
-                  className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md bg-[#e50914] px-5 text-sm font-bold text-white transition-colors hover:bg-[#ff1744]"
-                >
-                  <Maximize2 className="h-4 w-4" />
-                  <span>Full Screen</span>
-                </button>
                 <button
                   type="button"
                   onClick={() => setIsPlaying(false)}
