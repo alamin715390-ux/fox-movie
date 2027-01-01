@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "Movie": {
+      "title": "Movie",
+      "description": "A published or draft movie, Bangla drama, or streaming series entry with Google Drive, YouTube, or MP4 video source.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe slug identifier for the movie watch page."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "description": "Primary display title of the movie, drama, or series."
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional secondary tagline or season label."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Movie", "Drama", "Netflix"],
+          "description": "Primary catalog section."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft"],
+          "description": "Visibility state controlling public read access."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 short genre or language tags."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Release year between 1900 and 2100."
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Runtime or episode count string."
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Audio or subtitle language description."
+        },
+        "rating": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "Editorial rating string."
+        },
+        "director": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Director name."
+        },
+        "cast": {
+          "type": "array",
+          "description": "Up to 15 cast member names."
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Publication date in YYYY-MM-DD format."
+        },
+        "posterUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Cover poster URL or generated asset path."
+        },
+        "backdropUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Wide cover image URL for the watch page."
+        },
+        "artTheme": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Fallback editorial poster theme identifier."
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Google Drive link, YouTube URL, direct MP4 link, or embed URL."
+        },
+        "ctaLabel": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Custom watch button label on the movie detail card."
+        },
+        "synopsis": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Plot summary text."
+        },
+        "featuredRank": {
+          "type": "integer",
+          "description": "Optional numeric rank (0-999) for Netflix Top row ordering."
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the admin who created this entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every write."
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "category",
+        "status",
+        "tags",
+        "year",
+        "duration",
+        "language",
+        "rating",
+        "director",
+        "cast",
+        "publishedAt",
+        "posterUrl",
+        "backdropUrl",
+        "artTheme",
+        "videoUrl",
+        "ctaLabel",
+        "synopsis",
+        "featuredRank",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin record granting publish/edit/delete permissions on the catalog.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the admin."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified email address of the admin."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Admin role literal."
+        },
+        "addedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the owner who granted admin access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["uid", "email", "role", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/movies/{movieId}": {
+      "schema": { "$ref": "#/entities/Movie" },
+      "description": "Publicly readable catalog of published movies, dramas, and Netflix series; writable exclusively by verified admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "RBAC admin allowlist collection readable only by the matching user or bootstrapped owner."
+    }
+  }
+}

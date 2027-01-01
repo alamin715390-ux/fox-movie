@@ -5,7 +5,6 @@ import type { AppRoute, MovieCategory } from '../types/movie';
 interface NavbarProps {
   currentRoute: AppRoute;
   onNavigate: (route: AppRoute) => void;
-  onOpenStudio: () => void;
 }
 
 const NAV_ITEMS: Array<{ label: string; route: AppRoute; key: string }> = [
@@ -16,7 +15,7 @@ const NAV_ITEMS: Array<{ label: string; route: AppRoute; key: string }> = [
   { label: 'Latest', route: { view: 'category', category: 'Latest' }, key: 'Latest' },
 ];
 
-export function Navbar({ currentRoute, onNavigate, onOpenStudio }: NavbarProps) {
+export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isActive = (key: string): boolean => {
@@ -79,15 +78,22 @@ export function Navbar({ currentRoute, onNavigate, onOpenStudio }: NavbarProps) 
           })}
         </nav>
 
-        {/* Zone 3: Single primary action + mobile menu trigger */}
+        {/* Zone 3: Single primary action (Dedicated Admin Site) + mobile menu trigger */}
         <div className="flex shrink-0 items-center gap-3">
-          <button
-            type="button"
-            onClick={onOpenStudio}
-            className="hidden h-10 shrink-0 cursor-pointer items-center justify-center rounded-md bg-[#e50914] px-4 text-sm font-semibold whitespace-nowrap text-white transition-colors duration-150 hover:bg-[#ff1744] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
+          <a
+            href="/admin"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick({ view: 'admin' });
+            }}
+            className={`hidden h-10 shrink-0 items-center justify-center rounded-md px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex ${
+              currentRoute.view === 'admin'
+                ? 'bg-white text-neutral-950'
+                : 'bg-[#e50914] text-white hover:bg-[#ff1744]'
+            }`}
           >
-            Manage Catalog
-          </button>
+            Admin Panel
+          </a>
 
           <button
             type="button"
@@ -125,16 +131,16 @@ export function Navbar({ currentRoute, onNavigate, onOpenStudio }: NavbarProps) 
                 </a>
               );
             })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenStudio();
+            <a
+              href="/admin"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick({ view: 'admin' });
               }}
-              className="mt-2 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md bg-[#e50914] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#ff1744]"
+              className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#e50914] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#ff1744]"
             >
-              Manage Catalog
-            </button>
+              Admin Panel
+            </a>
           </nav>
         </div>
       )}

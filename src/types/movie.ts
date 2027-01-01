@@ -1,5 +1,7 @@
 export type MovieCategory = 'Movie' | 'Drama' | 'Netflix';
 
+export type MovieStatus = 'published' | 'draft';
+
 export type PosterArtTheme =
   | 'crimson-noir'
   | 'dhaka-monsoon'
@@ -19,6 +21,7 @@ export interface MovieItem {
   title: string;
   subtitle?: string;
   category: MovieCategory;
+  status?: MovieStatus;
   tags: string[];
   year: number;
   duration: string;
@@ -31,8 +34,10 @@ export interface MovieItem {
   backdropUrl?: string;
   artTheme: PosterArtTheme;
   videoUrl: string;
+  ctaLabel?: string;
   synopsis: string;
   featuredRank?: number;
+  authorId?: string;
 }
 
 export type AppRoute =
@@ -40,4 +45,5 @@ export type AppRoute =
   | { view: 'watch'; slug: string }
   | { view: 'category'; category: 'Latest' | MovieCategory }
   | { view: 'search'; query: string }
-  | { view: 'watchlist' };
+  | { view: 'watchlist' }
+  | { view: 'admin' };

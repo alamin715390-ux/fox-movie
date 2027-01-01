@@ -10,7 +10,13 @@ interface PosterArtProps {
 
 const THEME_PALETTES: Record<
   PosterArtTheme,
-  { bg1: string; bg2: string; accent: string; accentSoft: string; motif: 'city' | 'orbit' | 'waves' | 'train' | 'spotlight' | 'arch' }
+  {
+    bg1: string;
+    bg2: string;
+    accent: string;
+    accentSoft: string;
+    motif: 'city' | 'orbit' | 'waves' | 'train' | 'spotlight' | 'arch';
+  }
 > = {
   'crimson-noir': {
     bg1: '#1d0a0e',
@@ -220,7 +226,6 @@ function EditorialPosterSvg({ movie }: { movie: MovieItem }) {
           </g>
         )}
 
-        {/* Editorial frame border */}
         <rect
           x="14"
           y="14"
@@ -234,7 +239,6 @@ function EditorialPosterSvg({ movie }: { movie: MovieItem }) {
         />
       </svg>
 
-      {/* Bottom typographic poster lockup */}
       <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/95 via-black/25 to-black/35 p-4">
         <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.18em] text-white/65 uppercase">
           <span>{movie.category}</span>
@@ -257,7 +261,11 @@ export function PosterArt({ movie, className = '', showTitleOverlay = false }: P
   const [imgFailed, setImgFailed] = useState(false);
 
   const resolvedVideo = resolveVideoSource(movie.videoUrl);
-  const candidateImage = movie.posterUrl?.trim() || resolvedVideo.youtubeThumb || '';
+  const candidateImage =
+    movie.posterUrl?.trim() ||
+    resolvedVideo.youtubeThumb ||
+    resolvedVideo.driveThumb ||
+    '';
 
   if (!candidateImage || imgFailed) {
     return (

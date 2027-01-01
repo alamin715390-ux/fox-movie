@@ -1,19 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { AdminPage } from './components/AdminPage';
 import { CatalogGridView } from './components/CatalogGridView';
 import { Hero } from './components/Hero';
 import { MovieRow } from './components/MovieRow';
 import { Navbar } from './components/Navbar';
-import { StudioModal } from './components/StudioModal';
 import { WatchPage } from './components/WatchPage';
 import { DEFAULT_MOVIES } from './data/movies';
+import { auth } from './lib/firebase';
+import { checkIsAdmin, subscribePublishedMovies } from './lib/movieService';
 import type { AppRoute, MovieCategory, MovieItem } from './types/movie';
 
-const CATALOG_STORAGE_KEY = 'fox_movie_catalog_v1';
 const WATCHLIST_STORAGE_KEY = 'fox_movie_watchlist_v1';
 
 function parseRouteFromLocation(): AppRoute {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const params = new URLSearchParams(window.location.search);
+
+  if (path === '/admin') {
+    return { view: 'admin' };
+  }
 
   if (path.startsWith('/watch/')) {
     const slug = decodeURIComponent(path.slice('/watch/'.length));
@@ -43,6 +49,8 @@ function routeToPath(route: AppRoute): string {
   switch (route.view) {
     case 'home':
       return '/';
+    case 'admin':
+      return '/admin';
     case 'watch':
       return `/watch/${encodeURIComponent(route.slug)}`;
     case 'category':
@@ -53,17 +61,6 @@ function routeToPath(route: AppRoute): string {
         : '/search';
     case 'watchlist':
       return '/watchlist';
-  }
-}
-
-function loadStoredCatalog(): MovieItem[] {
-  try {
-    const raw = localStorage.getItem(CATALOG_STORAGE_KEY);
-    if (!raw) return DEFAULT_MOVIES;
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_MOVIES;
-  } catch {
-    return DEFAULT_MOVIES;
   }
 }
 
@@ -79,25 +76,68 @@ function loadStoredWatchlist(): string[] {
 }
 
 export default function App() {
-  const [movies, setMovies] = useState<MovieItem[]>(loadStoredCatalog);
+  const [cloudMovies, setCloudMovies] = useState<MovieItem[] | null>(null);
   const [watchlistIds, setWatchlistIds] = useState<string[]>(loadStoredWatchlist);
   const [route, setRoute] = useState<AppRoute>(parseRouteFromLocation);
-  const [studioOpen, setStudioOpen] = useState(false);
   const [searchCategoryFilter, setSearchCategoryFilter] = useState<'All' | MovieCategory>('All');
 
+  // Firebase Auth state
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminCheckDone, setAdminCheckDone] = useState(false);
+
+  // Subscribe to Firebase Auth
   useEffect(() => {
-    try {
-      localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(movies));
-    } catch {
-      // Ignore storage quota errors in restricted browsing modes
+    const unsub = onAuthStateChanged(auth, (nextUser) => {
+      setUser(nextUser);
+      setAuthReady(true);
+      if (!nextUser) {
+        setIsAdmin(false);
+        setAdminCheckDone(true);
+        return;
+      }
+      setAdminCheckDone(false);
+      void checkIsAdmin(
+        nextUser.uid,
+        nextUser.email,
+        nextUser.emailVerified,
+      ).then((allowed) => {
+        setIsAdmin(allowed);
+        setAdminCheckDone(true);
+      });
+    });
+    return unsub;
+  }, []);
+
+  // Subscribe to public published movies in Firestore
+  useEffect(() => {
+    const unsub = subscribePublishedMovies(
+      (list) => {
+        setCloudMovies(list);
+      },
+      (err) => {
+        console.error('Public catalog subscription error:', err);
+        setCloudMovies((prev) => prev ?? []);
+      },
+    );
+    return unsub;
+  }, []);
+
+  // Display Firestore movies as soon as at least 1 published movie exists;
+  // otherwise show starter showcase movies so first visit is never empty.
+  const movies = useMemo<MovieItem[]>(() => {
+    if (cloudMovies && cloudMovies.length > 0) {
+      return cloudMovies;
     }
-  }, [movies]);
+    return DEFAULT_MOVIES;
+  }, [cloudMovies]);
 
   useEffect(() => {
     try {
       localStorage.setItem(WATCHLIST_STORAGE_KEY, JSON.stringify(watchlistIds));
     } catch {
-      // Ignore storage quota errors
+      // Ignore restricted storage errors
     }
   }, [watchlistIds]);
 
@@ -142,22 +182,6 @@ export default function App() {
     setWatchlistIds((prev) =>
       prev.includes(movieId) ? prev.filter((id) => id !== movieId) : [...prev, movieId],
     );
-  };
-
-  const handleAddMovie = (movie: MovieItem) => {
-    setMovies((prev) => [movie, ...prev]);
-  };
-
-  const handleDeleteMovie = (movieId: string) => {
-    setMovies((prev) => prev.filter((item) => item.id !== movieId));
-  };
-
-  const handleImportMovies = (imported: MovieItem[]) => {
-    setMovies((prev) => [...imported, ...prev]);
-  };
-
-  const handleResetCatalog = () => {
-    setMovies(DEFAULT_MOVIES);
   };
 
   const latestList = useMemo(
@@ -222,15 +246,13 @@ export default function App() {
     [latestList, watchlistIds],
   );
 
+  const showHero = route.view === 'home' || route.view === 'watch';
+
   return (
     <div className="flex min-h-screen flex-col bg-[#030405] text-[#f5f6f8]">
-      <Navbar
-        currentRoute={route}
-        onNavigate={navigate}
-        onOpenStudio={() => setStudioOpen(true)}
-      />
+      <Navbar currentRoute={route} onNavigate={navigate} />
 
-      {route.view === 'home' && (
+      {showHero && (
         <Hero
           onSearch={(q) => navigate({ view: 'search', query: q })}
           onQuickJump={handleQuickJump}
@@ -282,6 +304,16 @@ export default function App() {
             isSaved={watchlistIds.includes(activeWatchMovie.id)}
             onToggleSave={handleToggleSave}
             onSelectMovie={handleSelectMovie}
+            onNavigate={navigate}
+          />
+        )}
+
+        {route.view === 'admin' && (
+          <AdminPage
+            user={user}
+            authReady={authReady}
+            isAdmin={isAdmin}
+            adminCheckDone={adminCheckDone}
             onNavigate={navigate}
           />
         )}
@@ -354,24 +386,14 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => setStudioOpen(true)}
+              onClick={() => navigate({ view: 'admin' })}
               className="cursor-pointer transition-colors hover:text-[#e50914]"
             >
-              Manage Catalog &amp; Deploy
+              Admin Panel
             </button>
           </div>
         </div>
       </footer>
-
-      <StudioModal
-        isOpen={studioOpen}
-        movies={movies}
-        onClose={() => setStudioOpen(false)}
-        onAddMovie={handleAddMovie}
-        onDeleteMovie={handleDeleteMovie}
-        onImportMovies={handleImportMovies}
-        onResetCatalog={handleResetCatalog}
-      />
     </div>
   );
 }

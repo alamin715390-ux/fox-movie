@@ -1,0 +1,154 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'alamin715390@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStringList(arr, maxItems) {
+      return arr is list && arr.size() <= maxItems && (
+        arr.size() == 0 || (arr[0] is string && arr[0].size() <= 80)
+      );
+    }
+
+    // 3. Entity Validation Blueprints (Anti-Update-Gap)
+    function isValidMovie(data) {
+      return data.keys().hasAll([
+        'slug', 'title', 'subtitle', 'category', 'status', 'tags', 'year',
+        'duration', 'language', 'rating', 'director', 'cast', 'publishedAt',
+        'posterUrl', 'backdropUrl', 'artTheme', 'videoUrl', 'ctaLabel',
+        'synopsis', 'featuredRank', 'authorId', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'slug', 'title', 'subtitle', 'category', 'status', 'tags', 'year',
+        'duration', 'language', 'rating', 'director', 'cast', 'publishedAt',
+        'posterUrl', 'backdropUrl', 'artTheme', 'videoUrl', 'ctaLabel',
+        'synopsis', 'featuredRank', 'authorId', 'createdAt', 'updatedAt'
+      ])
+      && isValidString(data.slug, 1, 120) && data.slug.matches('^[a-z0-9-]+$')
+      && isValidString(data.title, 1, 180)
+      && isValidString(data.subtitle, 0, 160)
+      && data.category in ['Movie', 'Drama', 'Netflix']
+      && data.status in ['published', 'draft']
+      && isValidStringList(data.tags, 10)
+      && data.year is int && data.year >= 1900 && data.year <= 2100
+      && isValidString(data.duration, 0, 40)
+      && isValidString(data.language, 0, 80)
+      && isValidString(data.rating, 0, 10)
+      && isValidString(data.director, 0, 100)
+      && isValidStringList(data.cast, 15)
+      && isValidString(data.publishedAt, 10, 20) && data.publishedAt.matches('^\\d{4}-\\d{2}-\\d{2}$')
+      && isValidString(data.posterUrl, 0, 1000)
+      && isValidString(data.backdropUrl, 0, 1000)
+      && isValidString(data.artTheme, 1, 40)
+      && isValidString(data.videoUrl, 0, 1000)
+      && isValidString(data.ctaLabel, 0, 80)
+      && isValidString(data.synopsis, 0, 2000)
+      && data.featuredRank is int && data.featuredRank >= 0 && data.featuredRank <= 999
+      && isValidString(data.authorId, 1, 128)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data, adminUid) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'addedBy', 'createdAt'])
+        && data.uid == adminUid
+        && isValidString(data.uid, 1, 128)
+        && isValidString(data.email, 3, 254)
+        && data.role == 'admin'
+        && data.addedBy == request.auth.uid
+        && data.createdAt == request.time;
+    }
+
+    // 4. Movies Collection (Public Read for Published Only, Admin-Only Writes)
+    match /movies/{movieId} {
+      allow get: if isValidId(movieId) && (
+        existing().status == 'published' || isAdmin()
+      );
+
+      allow list: if existing().status == 'published' || isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(movieId)
+        && isValidMovie(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedUser()
+        && isValidId(movieId)
+        && isValidMovie(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'title', 'subtitle', 'category', 'status', 'tags', 'year',
+          'duration', 'language', 'rating', 'director', 'cast', 'publishedAt',
+          'posterUrl', 'backdropUrl', 'artTheme', 'videoUrl', 'ctaLabel',
+          'synopsis', 'featuredRank', 'updatedAt'
+        ])
+        && isAdmin();
+
+      allow delete: if isVerifiedUser()
+        && isValidId(movieId)
+        && isAdmin();
+    }
+
+    // 5. Admins RBAC Collection (Strict PII Isolation)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser()
+        && isValidId(adminUid)
+        && (request.auth.uid == adminUid || isBootstrappedAdmin());
+
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isBootstrappedAdmin()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming(), adminUid);
+
+      allow update: if false;
+
+      allow delete: if isBootstrappedAdmin()
+        && isValidId(adminUid);
+    }
+  }
+}
