@@ -764,7 +764,7 @@ export function AdminPage({
                         e.preventDefault();
                         e.stopPropagation();
                       }}
-                      className="pointer-events-auto absolute top-0 right-0 z-20 h-[66px] w-[82px] bg-black select-none sm:h-[74px] sm:w-[92px]"
+                      className="pointer-events-auto absolute top-0 right-0 z-20 h-[44px] w-[52px] bg-black select-none sm:h-[54px] sm:w-[64px]"
                     />
                   )}
                 </div>
