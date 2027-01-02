@@ -1,12 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { AdminPage } from './components/AdminPage';
+import { AdSlotView } from './components/AdSlotView';
 import { CatalogGridView } from './components/CatalogGridView';
 import { Hero } from './components/Hero';
 import { MovieRow } from './components/MovieRow';
 import { Navbar } from './components/Navbar';
 import { WatchPage } from './components/WatchPage';
 import { DEFAULT_MOVIES } from './data/movies';
+import {
+  subscribeEnabledAdSlots,
+  type AdSlotConfig,
+  type AdSlotId,
+} from './lib/adService';
 import { auth } from './lib/firebase';
 import {
   HEARTBEAT_INTERVAL_MS,
@@ -83,6 +89,7 @@ function loadStoredWatchlist(): string[] {
 
 export default function App() {
   const [cloudMovies, setCloudMovies] = useState<MovieItem[] | null>(null);
+  const [enabledAdSlots, setEnabledAdSlots] = useState<Partial<Record<AdSlotId, AdSlotConfig>>>({});
   const [watchlistIds, setWatchlistIds] = useState<string[]>(loadStoredWatchlist);
   const [route, setRoute] = useState<AppRoute>(parseRouteFromLocation);
   const [searchCategoryFilter, setSearchCategoryFilter] = useState<'All' | MovieCategory>('All');
@@ -125,6 +132,19 @@ export default function App() {
       (err) => {
         console.error('Public catalog subscription error:', err);
         setCloudMovies((prev) => prev ?? []);
+      },
+    );
+    return unsub;
+  }, []);
+
+  // Subscribe to enabled admin-managed ad slots
+  useEffect(() => {
+    const unsub = subscribeEnabledAdSlots(
+      (slots) => {
+        setEnabledAdSlots(slots);
+      },
+      (err) => {
+        console.error('Ad slots subscription error:', err);
       },
     );
     return unsub;
@@ -324,6 +344,8 @@ export default function App() {
       <main className="flex-1 bg-[#030405]">
         {route.view === 'home' && (
           <div className="mx-auto w-full max-w-[1260px] px-4 pb-20 sm:px-8">
+            <AdSlotView slot={enabledAdSlots['home-top']} className="pt-2 pb-4" />
+
             <MovieRow
               id="latest"
               title="Latest Posts"
@@ -339,6 +361,8 @@ export default function App() {
               onSelectMovie={handleSelectMovie}
               onViewAll={() => navigate({ view: 'category', category: 'Movie' })}
             />
+
+            <AdSlotView slot={enabledAdSlots['home-mid']} className="my-5" />
 
             <MovieRow
               id="drama"
@@ -363,6 +387,7 @@ export default function App() {
           <WatchPage
             movie={activeWatchMovie}
             allMovies={movies}
+            adSlots={enabledAdSlots}
             isSaved={watchlistIds.includes(activeWatchMovie.id)}
             onToggleSave={handleToggleSave}
             onSelectMovie={handleSelectMovie}
@@ -456,6 +481,10 @@ export default function App() {
           </div>
         </div>
       </footer>
+      {/* Sticky Footer Ad Banner on public pages only (never on Admin Panel) */}
+      {route.view !== 'admin' && (
+        <AdSlotView slot={enabledAdSlots['sticky-footer']} sticky />
+      )}
     </div>
   );
 }

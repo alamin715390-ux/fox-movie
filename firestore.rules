@@ -32,6 +32,10 @@ service cloud.firestore {
       return id is string && id.size() >= 16 && id.size() <= 52 && id.matches('^vis_[a-zA-Z0-9_\\-]{12,48}$');
     }
 
+    function isValidAdSlotId(slotId) {
+      return slotId in ['home-top', 'home-mid', 'watch-card', 'watch-related', 'sticky-footer'];
+    }
+
     function isBootstrappedAdmin() {
       return isVerifiedUser() && request.auth.token.email == 'alamin715390@gmail.com';
     }
@@ -44,6 +48,12 @@ service cloud.firestore {
 
     function isValidString(val, minLen, maxLen) {
       return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalHttpUrl(val, maxLen) {
+      return val is string && val.size() <= maxLen && (
+        val.size() == 0 || val.matches('^https?://.*$')
+      );
     }
 
     function isValidStringList(arr, maxItems) {
@@ -122,6 +132,28 @@ service cloud.firestore {
         && isValidString(data.watchingSlug, 0, 120) && data.watchingSlug.matches('^[a-z0-9-]*$')
         && data.createdAt is timestamp
         && data.lastSeen is timestamp;
+    }
+
+    function isValidAdSlot(data, slotId) {
+      return data.keys().hasAll([
+        'slotId', 'enabled', 'mode', 'code', 'imageUrl', 'linkUrl',
+        'height', 'updatedBy', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'slotId', 'enabled', 'mode', 'code', 'imageUrl', 'linkUrl',
+        'height', 'updatedBy', 'createdAt', 'updatedAt'
+      ])
+      && data.slotId == slotId
+      && isValidAdSlotId(data.slotId)
+      && data.enabled is bool
+      && data.mode in ['code', 'banner']
+      && isValidString(data.code, 0, 6000)
+      && isOptionalHttpUrl(data.imageUrl, 1000)
+      && isOptionalHttpUrl(data.linkUrl, 1000)
+      && data.height is int && data.height >= 50 && data.height <= 600
+      && isValidString(data.updatedBy, 1, 128)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
     }
 
     // 4. Movies Collection (Public Read for Published Only, Admin-Only Writes)
@@ -230,6 +262,40 @@ service cloud.firestore {
 
       allow delete: if isVerifiedUser()
         && isValidSessionId(sessionId)
+        && isAdmin();
+    }
+
+    // 8. Admin-Managed Ad Slots (Public Read for Enabled Slots Only, Admin-Only Writes)
+    match /adSlots/{slotId} {
+      allow get: if isValidAdSlotId(slotId) && (
+        existing().enabled == true || isAdmin()
+      );
+
+      allow list: if existing().enabled == true || isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidAdSlotId(slotId)
+        && isValidAdSlot(incoming(), slotId)
+        && incoming().updatedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedUser()
+        && isValidAdSlotId(slotId)
+        && isValidAdSlot(incoming(), slotId)
+        && incoming().slotId == existing().slotId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'enabled', 'mode', 'code', 'imageUrl', 'linkUrl',
+          'height', 'updatedBy', 'updatedAt'
+        ])
+        && isAdmin();
+
+      allow delete: if isVerifiedUser()
+        && isValidAdSlotId(slotId)
         && isAdmin();
     }
   }

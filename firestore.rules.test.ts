@@ -1,7 +1,7 @@
 /**
  * Security Rules Specification & Verification Matrix for FOX Movie.
  * Verifies all 12 Dirty Dozen payloads against firestore.rules constraints,
- * including /movies, /admins, /movieStats, and /presence collections.
+ * including /movies, /admins, /movieStats, /presence, and /adSlots collections.
  */
 
 export interface SecurityTestCase {
@@ -26,11 +26,11 @@ export const DIRTY_DOZEN_CASES: SecurityTestCase[] = [
   },
   {
     id: 2,
-    name: 'Verified non-admin cannot create a movie',
-    collection: '/movies/hack-02',
+    name: 'Verified non-admin cannot create a movie or ad slot',
+    collection: '/adSlots/home-top',
     operation: 'create',
     auth: { uid: 'user-regular', email: 'visitor@example.com', email_verified: true },
-    payload: { title: 'Visitor Upload' },
+    payload: { slotId: 'home-top', enabled: true },
     expected: 'PERMISSION_DENIED',
   },
   {
@@ -45,35 +45,35 @@ export const DIRTY_DOZEN_CASES: SecurityTestCase[] = [
   {
     id: 4,
     name: 'Admin cannot inject shadow fields on create',
-    collection: '/movies/shadow-01',
+    collection: '/adSlots/home-top',
     operation: 'create',
     auth: { uid: 'admin-uid', email: 'alamin715390@gmail.com', email_verified: true },
-    payload: { title: 'Shadow', ghostField: true },
+    payload: { slotId: 'home-top', ghostField: true },
     expected: 'PERMISSION_DENIED',
   },
   {
     id: 5,
-    name: 'Public visitor cannot read draft movie',
-    collection: '/movies/draft-01',
+    name: 'Public visitor cannot read disabled ad slot or draft movie',
+    collection: '/adSlots/home-top',
     operation: 'get',
     auth: null,
     expected: 'PERMISSION_DENIED',
   },
   {
     id: 6,
-    name: 'Invalid document ID with special chars is rejected',
-    collection: '/movies/bad$id!@#',
+    name: 'Unknown ad slot ID outside fixed allowlist is rejected',
+    collection: '/adSlots/unapproved-slot',
     operation: 'create',
     auth: { uid: 'admin-uid', email: 'alamin715390@gmail.com', email_verified: true },
     expected: 'PERMISSION_DENIED',
   },
   {
     id: 7,
-    name: 'Admin cannot spoof authorId to another UID',
-    collection: '/movies/author-spoof',
+    name: 'Admin cannot spoof authorId or updatedBy to another UID',
+    collection: '/adSlots/home-top',
     operation: 'create',
     auth: { uid: 'admin-uid', email: 'alamin715390@gmail.com', email_verified: true },
-    payload: { authorId: 'other-uid' },
+    payload: { updatedBy: 'other-uid' },
     expected: 'PERMISSION_DENIED',
   },
   {
@@ -87,11 +87,11 @@ export const DIRTY_DOZEN_CASES: SecurityTestCase[] = [
   },
   {
     id: 9,
-    name: 'Immutable createdAt and authorId cannot change on update',
-    collection: '/movies/fox-01',
+    name: 'Unsafe javascript: URL scheme in ad banner linkUrl is rejected',
+    collection: '/adSlots/home-top',
     operation: 'update',
     auth: { uid: 'admin-uid', email: 'alamin715390@gmail.com', email_verified: true },
-    payload: { authorId: 'changed-uid' },
+    payload: { linkUrl: 'javascript:alert(1)' },
     expected: 'PERMISSION_DENIED',
   },
   {

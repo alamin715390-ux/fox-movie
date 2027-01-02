@@ -8,8 +8,10 @@ import {
   Database,
   ExternalLink,
   Eye,
+  Film,
   LogIn,
   LogOut,
+  Megaphone,
   Pencil,
   Play,
   Plus,
@@ -19,6 +21,12 @@ import {
   Upload,
   Users,
 } from 'lucide-react';
+import {
+  createDefaultAdSlotMap,
+  subscribeAllAdSlotsAdmin,
+  type AdSlotConfig,
+  type AdSlotId,
+} from '../lib/adService';
 import {
   ONLINE_WINDOW_MS,
   subscribeMovieStatsAdmin,
@@ -42,6 +50,7 @@ import type {
   PosterArtTheme,
 } from '../types/movie';
 import { resolveVideoSource } from '../utils/video';
+import { AdSettingsPanel } from './AdSettingsPanel';
 import { PosterArt } from './PosterArt';
 
 interface AdminPageProps {
@@ -180,6 +189,10 @@ export function AdminPage({
   const [seeding, setSeeding] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
+  // Active Admin section tab
+  const [adminTab, setAdminTab] = useState<'catalog' | 'ads'>('catalog');
+  const [adSlots, setAdSlots] = useState<Record<AdSlotId, AdSlotConfig>>(createDefaultAdSlotMap);
+
   // List controls
   const [listFilter, setListFilter] = useState<'All' | MovieCategory>('All');
   const [listSort, setListSort] = useState<'newest' | 'views'>('newest');
@@ -236,6 +249,15 @@ export function AdminPage({
       },
     );
 
+    const unsubAds = subscribeAllAdSlotsAdmin(
+      (slots) => {
+        setAdSlots(slots);
+      },
+      (err) => {
+        console.error('Ad slots subscription error:', err);
+      },
+    );
+
     const clockId = window.setInterval(() => {
       setNowTick(Date.now());
     }, 15_000);
@@ -244,9 +266,15 @@ export function AdminPage({
       unsubMovies();
       unsubStats();
       unsubPresence();
+      unsubAds();
       window.clearInterval(clockId);
     };
   }, [authReady, uid, isAdmin]);
+
+  const activeAdCount = useMemo(
+    () => Object.values(adSlots).filter((slot) => slot.enabled).length,
+    [adSlots],
+  );
 
   const resolvedVideo = useMemo(() => resolveVideoSource(videoUrl), [videoUrl]);
 
@@ -661,8 +689,41 @@ export function AdminPage({
         ))}
       </div>
 
-      {/* Empty Database Starter Seed Banner */}
-      {!loadingMovies && adminMovies.length === 0 && (
+      {/* Admin Section Switcher: Movies vs Ad Settings */}
+      <div className="mb-7 flex flex-wrap items-center gap-2 border-b border-white/10 pb-4">
+        <button
+          type="button"
+          onClick={() => setAdminTab('catalog')}
+          className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md px-4 text-sm font-bold transition-colors ${
+            adminTab === 'catalog'
+              ? 'bg-[#e50914] text-white'
+              : 'border border-white/12 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-white'
+          }`}
+        >
+          <Film className="h-4 w-4" />
+          <span>Movies &amp; Catalog</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setAdminTab('ads')}
+          className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md px-4 text-sm font-bold transition-colors tabular-nums ${
+            adminTab === 'ads'
+              ? 'bg-[#e50914] text-white'
+              : 'border border-white/12 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-white'
+          }`}
+        >
+          <Megaphone className="h-4 w-4" />
+          <span>Ad Settings ({activeAdCount}/5 Active)</span>
+        </button>
+      </div>
+
+      {adminTab === 'ads' ? (
+        <AdSettingsPanel adSlots={adSlots} adminUid={user.uid} />
+      ) : (
+        <>
+          {/* Empty Database Starter Seed Banner */}
+          {!loadingMovies && adminMovies.length === 0 && (
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/12 bg-[#14171c] p-5">
           <div>
             <p className="font-display text-base font-bold text-white">
@@ -1222,6 +1283,8 @@ export function AdminPage({
           )}
         </div>
       </div>
+        </>
+      )}
     </section>
   );
 }

@@ -8,14 +8,17 @@ import {
   Play,
   Share2,
 } from 'lucide-react';
+import type { AdSlotConfig, AdSlotId } from '../lib/adService';
 import type { AppRoute, MovieItem } from '../types/movie';
 import { formatPublishDate, resolveVideoSource } from '../utils/video';
+import { AdSlotView } from './AdSlotView';
 import { MovieRow } from './MovieRow';
 import { PosterArt } from './PosterArt';
 
 interface WatchPageProps {
   movie: MovieItem;
   allMovies: MovieItem[];
+  adSlots?: Partial<Record<AdSlotId, AdSlotConfig>>;
   isSaved: boolean;
   onToggleSave: (movieId: string) => void;
   onSelectMovie: (movie: MovieItem) => void;
@@ -25,6 +28,7 @@ interface WatchPageProps {
 export function WatchPage({
   movie,
   allMovies,
+  adSlots,
   isSaved,
   onToggleSave,
   onSelectMovie,
@@ -289,6 +293,9 @@ export function WatchPage({
             </div>
           )}
 
+          {/* Watch Page Card Ad Slot (between Watch controls and Back to Home) */}
+          <AdSlotView slot={adSlots?.['watch-card']} className="mt-6" />
+
           {/* Bottom-left Back to Home Red Pill Button (matching reference screenshot) */}
           <div className="mt-7 border-t border-white/8 pt-5">
             <button
@@ -302,6 +309,9 @@ export function WatchPage({
           </div>
         </div>
       </article>
+
+      {/* Watch Page Native Grid Ad Slot (above Related Movies rows) */}
+      <AdSlotView slot={adSlots?.['watch-related']} className="mt-8" />
 
       {/* Related Horizontal Carousels below the card (matching reference screenshot) */}
       <div className="mt-10 space-y-2">

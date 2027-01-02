@@ -251,6 +251,74 @@
         }
       },
       "required": ["sessionId", "status", "path", "watchingSlug", "createdAt", "lastSeen"]
+    },
+    "AdSlot": {
+      "title": "AdSlot",
+      "description": "Admin-managed ad placement configuration supporting sandboxed ad-network snippets or custom image banners.",
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "enum": ["home-top", "home-mid", "watch-card", "watch-related", "sticky-footer"],
+          "description": "Fixed placement identifier matching the document ID."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether this ad placement is currently active on the public site."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["code", "banner"],
+          "description": "Whether to render sandboxed ad-network HTML/JS code or a custom image banner link."
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 6000,
+          "description": "Third-party ad network embed snippet rendered in an isolated sandbox iframe."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "HTTP(S) banner image URL for custom banner mode."
+        },
+        "linkUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "HTTP(S) click-through destination URL for custom banner mode."
+        },
+        "height": {
+          "type": "integer",
+          "description": "Display container height in pixels (50 to 600)."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who saved this slot."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when slot was first saved (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every save."
+        }
+      },
+      "required": [
+        "slotId",
+        "enabled",
+        "mode",
+        "code",
+        "imageUrl",
+        "linkUrl",
+        "height",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -269,6 +337,10 @@
     "/presence/{sessionId}": {
       "schema": { "$ref": "#/entities/OnlineSession" },
       "description": "Admin-readable anonymous live visitor presence heartbeats; contains no PII."
+    },
+    "/adSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/AdSlot" },
+      "description": "Admin-managed ad slots; public visitors may read only enabled slots, while only verified admins may read disabled slots or write."
     }
   }
 }
