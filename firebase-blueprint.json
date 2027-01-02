@@ -319,6 +319,87 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "DirectLinkPopup": {
+      "title": "DirectLinkPopup",
+      "description": "Admin-managed fullscreen timed direct-link popup with custom message, button label, initial delay in minutes, and repeat cooldown in hours.",
+      "type": "object",
+      "properties": {
+        "popupId": {
+          "type": "string",
+          "enum": ["main"],
+          "description": "Fixed popup configuration ID matching the document ID."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the timed fullscreen direct-link popup is active on public pages."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Headline text displayed inside the popup."
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1200,
+          "description": "Body message written by the admin."
+        },
+        "buttonText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Call-to-action button label at the bottom of the popup."
+        },
+        "directLinkUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "HTTP(S) direct link opened when the user clicks the bottom button."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional HTTP(S) image displayed inside the popup."
+        },
+        "delayMinutes": {
+          "type": "integer",
+          "description": "Initial delay in minutes (0-120) after entering the site before showing the popup."
+        },
+        "cooldownHours": {
+          "type": "integer",
+          "description": "Repeat cooldown in hours (1-168) before the popup appears again."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who saved this configuration."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when first created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every save."
+        }
+      },
+      "required": [
+        "popupId",
+        "enabled",
+        "title",
+        "message",
+        "buttonText",
+        "directLinkUrl",
+        "imageUrl",
+        "delayMinutes",
+        "cooldownHours",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -341,6 +422,10 @@
     "/adSlots/{slotId}": {
       "schema": { "$ref": "#/entities/AdSlot" },
       "description": "Admin-managed ad slots; public visitors may read only enabled slots, while only verified admins may read disabled slots or write."
+    },
+    "/popupAds/{popupId}": {
+      "schema": { "$ref": "#/entities/DirectLinkPopup" },
+      "description": "Admin-managed fullscreen timed direct-link popup; public visitors may read only when enabled, and only verified admins may write."
     }
   }
 }

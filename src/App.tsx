@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { AdminPage } from './components/AdminPage';
 import { AdSlotView } from './components/AdSlotView';
 import { CatalogGridView } from './components/CatalogGridView';
+import { DirectLinkPopupOverlay } from './components/DirectLinkPopupOverlay';
 import { Hero } from './components/Hero';
 import { MovieRow } from './components/MovieRow';
 import { Navbar } from './components/Navbar';
@@ -10,8 +11,10 @@ import { WatchPage } from './components/WatchPage';
 import { DEFAULT_MOVIES } from './data/movies';
 import {
   subscribeEnabledAdSlots,
+  subscribeEnabledDirectLinkPopup,
   type AdSlotConfig,
   type AdSlotId,
+  type DirectLinkPopupConfig,
 } from './lib/adService';
 import { auth } from './lib/firebase';
 import {
@@ -90,6 +93,7 @@ function loadStoredWatchlist(): string[] {
 export default function App() {
   const [cloudMovies, setCloudMovies] = useState<MovieItem[] | null>(null);
   const [enabledAdSlots, setEnabledAdSlots] = useState<Partial<Record<AdSlotId, AdSlotConfig>>>({});
+  const [directLinkPopup, setDirectLinkPopup] = useState<DirectLinkPopupConfig | null>(null);
   const [watchlistIds, setWatchlistIds] = useState<string[]>(loadStoredWatchlist);
   const [route, setRoute] = useState<AppRoute>(parseRouteFromLocation);
   const [searchCategoryFilter, setSearchCategoryFilter] = useState<'All' | MovieCategory>('All');
@@ -145,6 +149,19 @@ export default function App() {
       },
       (err) => {
         console.error('Ad slots subscription error:', err);
+      },
+    );
+    return unsub;
+  }, []);
+
+  // Subscribe to enabled fullscreen direct-link popup
+  useEffect(() => {
+    const unsub = subscribeEnabledDirectLinkPopup(
+      (cfg) => {
+        setDirectLinkPopup(cfg);
+      },
+      (err) => {
+        console.error('Direct-link popup subscription error:', err);
       },
     );
     return unsub;
@@ -481,9 +498,12 @@ export default function App() {
           </div>
         </div>
       </footer>
-      {/* Sticky Footer Ad Banner on public pages only (never on Admin Panel) */}
+      {/* Sticky Footer Ad Banner & Timed Fullscreen Direct-Link Popup on public pages only (never on Admin Panel) */}
       {route.view !== 'admin' && (
-        <AdSlotView slot={enabledAdSlots['sticky-footer']} sticky />
+        <>
+          <AdSlotView slot={enabledAdSlots['sticky-footer']} sticky />
+          <DirectLinkPopupOverlay config={directLinkPopup} />
+        </>
       )}
     </div>
   );

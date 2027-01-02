@@ -23,9 +23,12 @@ import {
 } from 'lucide-react';
 import {
   createDefaultAdSlotMap,
+  createDefaultDirectLinkPopup,
   subscribeAllAdSlotsAdmin,
+  subscribeDirectLinkPopupAdmin,
   type AdSlotConfig,
   type AdSlotId,
+  type DirectLinkPopupConfig,
 } from '../lib/adService';
 import {
   ONLINE_WINDOW_MS,
@@ -192,6 +195,9 @@ export function AdminPage({
   // Active Admin section tab
   const [adminTab, setAdminTab] = useState<'catalog' | 'ads'>('catalog');
   const [adSlots, setAdSlots] = useState<Record<AdSlotId, AdSlotConfig>>(createDefaultAdSlotMap);
+  const [popupConfig, setPopupConfig] = useState<DirectLinkPopupConfig>(
+    createDefaultDirectLinkPopup,
+  );
 
   // List controls
   const [listFilter, setListFilter] = useState<'All' | MovieCategory>('All');
@@ -258,6 +264,15 @@ export function AdminPage({
       },
     );
 
+    const unsubPopup = subscribeDirectLinkPopupAdmin(
+      (cfg) => {
+        setPopupConfig(cfg);
+      },
+      (err) => {
+        console.error('Popup settings subscription error:', err);
+      },
+    );
+
     const clockId = window.setInterval(() => {
       setNowTick(Date.now());
     }, 15_000);
@@ -267,13 +282,16 @@ export function AdminPage({
       unsubStats();
       unsubPresence();
       unsubAds();
+      unsubPopup();
       window.clearInterval(clockId);
     };
   }, [authReady, uid, isAdmin]);
 
   const activeAdCount = useMemo(
-    () => Object.values(adSlots).filter((slot) => slot.enabled).length,
-    [adSlots],
+    () =>
+      Object.values(adSlots).filter((slot) => slot.enabled).length +
+      (popupConfig.enabled ? 1 : 0),
+    [adSlots, popupConfig.enabled],
   );
 
   const resolvedVideo = useMemo(() => resolveVideoSource(videoUrl), [videoUrl]);
@@ -714,12 +732,12 @@ export function AdminPage({
           }`}
         >
           <Megaphone className="h-4 w-4" />
-          <span>Ad Settings ({activeAdCount}/5 Active)</span>
+          <span>Ad Settings ({activeAdCount}/6 Active)</span>
         </button>
       </div>
 
       {adminTab === 'ads' ? (
-        <AdSettingsPanel adSlots={adSlots} adminUid={user.uid} />
+        <AdSettingsPanel adSlots={adSlots} popupConfig={popupConfig} adminUid={user.uid} />
       ) : (
         <>
           {/* Empty Database Starter Seed Banner */}

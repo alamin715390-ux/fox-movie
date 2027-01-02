@@ -257,3 +257,191 @@ export async function saveAdSlotInFirestore(
     handleFirestoreError(updateErr, OperationType.UPDATE, path);
   }
 }
+
+// --- Fullscreen Timed Direct-Link Popup ---
+
+const POPUP_ADS_COLLECTION = 'popupAds';
+const MAIN_POPUP_ID = 'main';
+
+export interface DirectLinkPopupConfig {
+  popupId: 'main';
+  enabled: boolean;
+  title: string;
+  message: string;
+  buttonText: string;
+  directLinkUrl: string;
+  imageUrl: string;
+  delayMinutes: number;
+  cooldownHours: number;
+}
+
+export function createDefaultDirectLinkPopup(): DirectLinkPopupConfig {
+  return {
+    popupId: MAIN_POPUP_ID,
+    enabled: false,
+    title: 'ফ্রি মুভি দেখা চালিয়ে যেতে নিচের বাটনে ক্লিক করুন',
+    message:
+      'আমাদের সাইটটি ফ্রি রাখতে ছোট একটি স্পন্সর লিংক ভিজিট করুন। নিচের বাটনে ক্লিক করলেই আপনি আবার মুভি দেখা চালিয়ে যেতে পারবেন।',
+    buttonText: 'Continue to Watch',
+    directLinkUrl: '',
+    imageUrl: '',
+    delayMinutes: 5,
+    cooldownHours: 5,
+  };
+}
+
+function clampInt(raw: number | undefined, min: number, max: number, fallback: number): number {
+  const num = typeof raw === 'number' && Number.isFinite(raw) ? Math.trunc(raw) : fallback;
+  return Math.min(max, Math.max(min, num));
+}
+
+function mapDocToDirectLinkPopup(data: DocumentData): DirectLinkPopupConfig {
+  const def = createDefaultDirectLinkPopup();
+  return {
+    popupId: MAIN_POPUP_ID,
+    enabled: Boolean(data.enabled),
+    title: typeof data.title === 'string' && data.title.trim() ? data.title : def.title,
+    message: typeof data.message === 'string' ? data.message : def.message,
+    buttonText:
+      typeof data.buttonText === 'string' && data.buttonText.trim()
+        ? data.buttonText
+        : def.buttonText,
+    directLinkUrl: typeof data.directLinkUrl === 'string' ? data.directLinkUrl : '',
+    imageUrl: typeof data.imageUrl === 'string' ? data.imageUrl : '',
+    delayMinutes: clampInt(
+      typeof data.delayMinutes === 'number' ? data.delayMinutes : undefined,
+      0,
+      120,
+      5,
+    ),
+    cooldownHours: clampInt(
+      typeof data.cooldownHours === 'number' ? data.cooldownHours : undefined,
+      1,
+      168,
+      5,
+    ),
+  };
+}
+
+/**
+ * Public subscription: queries only enabled popup docs so disabled configs return empty cleanly.
+ */
+export function subscribeEnabledDirectLinkPopup(
+  onData: (config: DirectLinkPopupConfig | null) => void,
+  onError?: (err: Error) => void,
+): Unsubscribe {
+  const q = query(
+    collection(db, POPUP_ADS_COLLECTION),
+    where('enabled', '==', true),
+    limit(1),
+  );
+
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      if (snapshot.empty) {
+        onData(null);
+        return;
+      }
+      onData(mapDocToDirectLinkPopup(snapshot.docs[0].data()));
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.LIST, POPUP_ADS_COLLECTION);
+      } catch (wrapped) {
+        onError?.(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
+      }
+    },
+  );
+}
+
+/**
+ * Admin-only subscription to the fullscreen direct-link popup configuration.
+ */
+export function subscribeDirectLinkPopupAdmin(
+  onData: (config: DirectLinkPopupConfig) => void,
+  onError?: (err: Error) => void,
+): Unsubscribe {
+  const ref = doc(db, POPUP_ADS_COLLECTION, MAIN_POPUP_ID);
+
+  return onSnapshot(
+    ref,
+    (docSnap) => {
+      if (!docSnap.exists()) {
+        onData(createDefaultDirectLinkPopup());
+        return;
+      }
+      onData(mapDocToDirectLinkPopup(docSnap.data()));
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.GET, `${POPUP_ADS_COLLECTION}/${MAIN_POPUP_ID}`);
+      } catch (wrapped) {
+        onError?.(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
+      }
+    },
+  );
+}
+
+export async function saveDirectLinkPopupInFirestore(
+  config: DirectLinkPopupConfig,
+  adminUid: string,
+): Promise<void> {
+  const cleanTitle = (config.title || '').trim().slice(0, 160);
+  const cleanMessage = (config.message || '').trim().slice(0, 1200);
+  const cleanButtonText = (config.buttonText || '').trim().slice(0, 80);
+  const cleanDirectLink = (config.directLinkUrl || '').trim().slice(0, 1000);
+  const cleanImageUrl = (config.imageUrl || '').trim().slice(0, 1000);
+
+  if (!cleanTitle) {
+    throw new Error('Popup Title is required.');
+  }
+  if (!cleanButtonText) {
+    throw new Error('Bottom Button Text is required.');
+  }
+  if (config.enabled && !isSafeHttpUrl(cleanDirectLink)) {
+    throw new Error('Please enter a valid Direct Link URL starting with https:// or http://.');
+  }
+  if (cleanDirectLink && !isSafeHttpUrl(cleanDirectLink)) {
+    throw new Error('Direct Link URL must start with https:// or http://.');
+  }
+  if (cleanImageUrl && !isSafeHttpUrl(cleanImageUrl)) {
+    throw new Error('Optional Image URL must start with https:// or http://.');
+  }
+
+  const safeDelay = clampInt(config.delayMinutes, 0, 120, 5);
+  const safeCooldown = clampInt(config.cooldownHours, 1, 168, 5);
+  const ref = doc(db, POPUP_ADS_COLLECTION, MAIN_POPUP_ID);
+  const path = `${POPUP_ADS_COLLECTION}/${MAIN_POPUP_ID}`;
+
+  const updateFields = {
+    enabled: Boolean(config.enabled),
+    title: cleanTitle,
+    message: cleanMessage,
+    buttonText: cleanButtonText,
+    directLinkUrl: cleanDirectLink,
+    imageUrl: cleanImageUrl,
+    delayMinutes: safeDelay,
+    cooldownHours: safeCooldown,
+    updatedBy: adminUid,
+    updatedAt: serverTimestamp(),
+  };
+
+  try {
+    await updateDoc(ref, updateFields);
+  } catch (updateErr) {
+    if (isNotFoundError(updateErr)) {
+      try {
+        await setDoc(ref, {
+          popupId: MAIN_POPUP_ID,
+          ...updateFields,
+          createdAt: serverTimestamp(),
+        });
+        return;
+      } catch (createErr) {
+        handleFirestoreError(createErr, OperationType.CREATE, path);
+      }
+    }
+    handleFirestoreError(updateErr, OperationType.UPDATE, path);
+  }
+}
